@@ -1,0 +1,14 @@
+# How much of a benchmark does a language model know in advance?
+
+`known_share.py` asks Claude, with the subject prior of the submission, for the accuracy of every system already measured on a benchmark. It reports the share of the benchmark's reliable differences between systems that these estimates contain before the benchmark is run (Appendix A of the report), with a 90% bootstrap interval over systems, and the share of pairs of systems the estimates put in the measured order.
+
+```bash
+python tools/known_share.py --items items.json --systems systems.csv --responses responses.csv --out estimates.csv
+```
+
+- `items.json` is a JSON list of item texts from the benchmark. The first five are shown, each cut to 600 characters.
+- `systems.csv` has one row per system with the columns `name` and `accuracy` (from 0 to 1), and optionally `provider`, `release_date` and `n_items`.
+- `responses.csv` is optional and has the columns `name`, `item` and `correct` (0 or 1). It gives a split-half reliability of the accuracies. Without it the reliability comes from `n_items`, and without either it is set to 1, which makes the share a lower bound.
+- `--backend cli` (the default) calls the Claude Code CLI, and `--backend api` uses `ANTHROPIC_API_KEY`. `--estimates` reuses an earlier `--out` file instead of asking again.
+
+The calibration examples of the prompt come from `submission/anchors.json`, which `src/make_anchors.py` rebuilds from the gated measurement-db. Without that file the script still runs, with a warning, and its estimates differ from the report's. On the seven benchmarks of that table, rerun from the cached estimates, the script gives the table's shares to within one point. Below about 25 systems the share for a single benchmark is unstable, and the script warns.

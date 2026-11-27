@@ -2,7 +2,7 @@
 of the main evaluation (Table 1) and of the new benchmarks (Section 4), with the subject's name, provider, release date and the raw estimate.
 usage: make_forecasts_csv.py  ->  data/forecasts/forecasts.csv (needs the gated build files only to read pair keys and metadata)"""
 import csv, json, os
-OUT = 'data/forecasts'; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get('OUT', 'data/forecasts'); os.makedirs(OUT, exist_ok=True)
 META = ['normalized_name', 'provider', 'release_date']   # the other prompt fields (harness, effort) join from measurement-db by subject_id
 num = lambda x: x[0] if isinstance(x[0], (int, float)) else None
 rows = []
@@ -24,6 +24,14 @@ for k, r in json.load(open('data/llm/extra/results.json'))['results'].items():
     e = EL[tuple(k.split('|', 1))]
     rows.append(dict(set='new', bench=e['bench'], subject_id=e['subject_id'], **{m: e['subject'].get(m, '') for m in META},
                      estimate=r.get('estimate'), answered_by=r.get('answered_by') or '', benchmark_has_calibration_example=False))
+
+# The 357 eligible pairs the first run left out at random, estimated after the competition with the same prompt (report Section 4)
+if os.path.exists('data/llm/extra/results_rest.json'):
+    for k, r in json.load(open('data/llm/extra/results_rest.json'))['results'].items():
+        if r['status'] == 'untried': continue
+        e = EL[tuple(k.split('|', 1))]
+        rows.append(dict(set='new_rest', bench=e['bench'], subject_id=e['subject_id'], **{m: e['subject'].get(m, '') for m in META},
+                         estimate=r.get('estimate'), answered_by=r.get('answered_by') or '', benchmark_has_calibration_example=False))
 
 with open(f'{OUT}/forecasts.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

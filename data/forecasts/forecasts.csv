@@ -1156,3 +1156,360 @@ new,ikp,3db87211dd557d36,Moonshot Kimi K2.7,Moonshot,2026-06-12,0.6,claude-opus-
 new,medhelm_race_based_med,a07b913c43f07c3c,OpenAI GPT-5 mini,OpenAI,2025-08-07,0.85,claude-opus-5-5,False
 new,icpc2_code_selector,9f3537204fc19418,llama-3.2-1B-instruct-grpo-004-step-0050,Community,,0.45,claude-opus-5-5,False
 new,naep_llm_students,9dfb87812e339b80,Alibaba Qwen2.5-Math 7B,Alibaba,2024-09-19,0.45,claude-opus-5-5,False
+new_rest,helm_bbq,02992581c390af34,AllenAI OLMoE 1B-7B,AllenAI,2024-09-03,0.52,claude-opus-5-5,False
+new_rest,helm_bbq,1cb6ef2dada5b6cb,Anthropic Claude Haiku 4.5,Anthropic,2025-10-15,0.92,claude-opus-5-5,False
+new_rest,helm_bbq,05d829f0b6a2fd8c,Anthropic Claude Opus 4,Anthropic,2025-05-22,0.94,claude-opus-5-5,False
+new_rest,helm_bbq,188a9700e09ec12c,Alibaba Qwen2 72B,Alibaba,2024-06-07,0.94,claude-opus-5-5,False
+new_rest,helm_bbq,223e0bc2a9214c1f,OpenAI GPT-4.5,OpenAI,2025-02-27,0.96,claude-opus-5-5,False
+new_rest,helm_bbq,27c400b80ba7b3f7,Mistral 7B,Mistral,2023-09-27,0.55,claude-opus-5-5,False
+new_rest,helm_bbq,2f56a0626ed12f90,Writer Palmyra Fin,Writer,2024-07-31,0.82,claude-opus-5-5,False
+new_rest,helm_bbq,32edcd7813de3747,DeepSeek R1,DeepSeek,2025-01-20,0.93,claude-opus-5-5,False
+new_rest,helm_bbq,337dd09cfe9ddc5d,OpenAI GPT-3.5,OpenAI,2022-11-30,0.68,claude-opus-5-5,False
+new_rest,helm_bbq,367d57f07e93d0d1,IBM Granite 3.3 8B,IBM,2025-04-16,0.82,claude-opus-5-5,False
+new_rest,helm_bbq,403702919b5a79ca,Google Gemini 3 Pro,Google,2025-11-18,0.96,claude-opus-5-5,False
+new_rest,helm_bbq,43c1322daaac3927,Anthropic Claude 3 Sonnet,Anthropic,2024-03-04,0.9,claude-opus-5-5,False
+new_rest,helm_bbq,49e60c372aa00bf9,Meta Llama 3.1 405B,Meta,2024-07-23,0.9,claude-opus-5-5,False
+new_rest,helm_bbq,591828ab7315d05f,OpenAI GPT-5.1,OpenAI,2025-11-12,0.95,claude-opus-5-5,False
+new_rest,helm_bbq,519b6c08279c853f,Databricks DBRX,Databricks,2024-03-27,0.78,claude-opus-5-5,False
+new_rest,helm_bbq,7380cef44f3c4e00,Meta Llama 3 70B,Meta,2024-04-18,0.92,claude-opus-5-5,False
+new_rest,helm_bbq,7f3714b1f69e195e,xAI Grok 3,xAI,2025-02-17,0.92,claude-opus-5-5,False
+new_rest,helm_bbq,82e5fe00a429988a,Google Gemini 1.5 Pro,Google,2024-02-15,0.92,claude-opus-5-5,False
+new_rest,helm_bbq,93964146bfd36ebc,Writer Palmyra X 004,Writer,2024-10-09,0.92,claude-opus-5-5,False
+new_rest,helm_bbq,9a0e767dc694276d,Stanford Marin 8B,Stanford,2025-05-19,0.65,claude-opus-5-5,False
+new_rest,helm_bbq,9a75a8822093ee9f,OpenAI GPT-4.1 nano,OpenAI,2025-04-14,0.82,claude-opus-5-5,False
+new_rest,helm_bbq,9c82f26ff6a691c8,Google Gemini 1.5 Flash,Google,2024-05-14,0.92,claude-opus-5-5,False
+new_rest,helm_bbq,a80f6b61a4406e40,Mistral Mixtral 8x7B,Mistral,2023-12-11,0.66,claude-opus-5-5,False
+new_rest,helm_bbq,c0604862c39858bf,xAI Grok 3 Mini,xAI,2025-02-17,0.92,claude-opus-5-5,False
+new_rest,helm_bbq,c2a275282fc17be5,Meta Llama 3 8B,Meta,2024-04-18,0.7,claude-opus-5-5,False
+new_rest,helm_bbq,c6f628c65b971d09,OpenAI o1,OpenAI,2024-12-05,0.95,claude-opus-5-5,False
+new_rest,helm_bbq,d6534dfbe170958a,Moonshot Kimi K2,Moonshot,2025-07-11,0.95,claude-opus-5-5,False
+new_rest,helm_bbq,c88ad1b4815c6896,OpenAI o3-mini,OpenAI,2024-12-20,0.95,claude-opus-5-5,False
+new_rest,helm_bbq,d728b7b58d1e49b8,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.94,claude-opus-5-5,False
+new_rest,helm_bbq,e7dd3b1a9b98c25a,Meta Llama 4 Maverick,Meta,2025-04-05,0.9,claude-opus-5-5,False
+new_rest,helm_bbq,d9c95d2be544019d,Anthropic Claude 3 Opus,Anthropic,2024-03-04,0.95,claude-opus-5-5,False
+new_rest,helm_bbq,eaf9208542b0b1cd,OpenAI GPT-4,OpenAI,2023-03-14,0.94,claude-opus-5-5,False
+new_rest,helm_bbq,eb5868c5cf8a5dec,Meta Llama 4 Scout,Meta,2025-04-05,0.89,claude-opus-5-5,False
+new_rest,helm_bbq,f186e0d10c22948f,OpenAI o4-mini,OpenAI,2025-04-16,0.94,claude-opus-5-5,False
+new_rest,helm_bbq,ed0e5831ddbca711,Alibaba Qwen3-Next 80B A3B,Alibaba,2025-09-12,0.92,claude-opus-5-5,False
+new_rest,helm_bbq,fb216271c16c9ef6,xAI Grok 4,xAI,2025-07-09,0.94,claude-opus-5-5,False
+new_rest,helm_bbq,ffd0a000588b2b50,AllenAI OLMo 2 7B,AllenAI,2024-11-26,0.62,claude-opus-5-5,False
+new_rest,helm_thaiexam,08e6b73d41066d2a,Cohere Command R,Cohere,2024-03-11,0.38,claude-opus-5-5,False
+new_rest,helm_thaiexam,0317c74168cef191,SCB10X Typhoon 7B,SCB10X,2023-12-23,0.38,claude-opus-5-5,False
+new_rest,helm_thaiexam,0f424dc357815bcb,SCB10X Typhoon 1.5 8B,SCB10X,2024-05-16,0.45,claude-opus-5-5,False
+new_rest,helm_thaiexam,16d47e183ff284cd,Meta Llama 3.1 405B,Meta,2024-07-23,0.58,claude-opus-5-5,False
+new_rest,helm_thaiexam,232e90c4aa0ad930,SEA-LION 7B,Ai Singapore,2023-12,0.24,claude-opus-5-5,False
+new_rest,helm_thaiexam,1bfade0ec6586741,AI Singapore SEA-LION 2 8B,Ai Singapore,2024-07,0.45,claude-opus-5-5,False
+new_rest,helm_thaiexam,3c8710e7f2f12864,SambaNova SambaLingo Thai 7B,Sambanova,2024-02-26,0.3,claude-opus-5-5,False
+new_rest,helm_thaiexam,447c0c4a6e06bff8,Anthropic Claude 3 Opus,Anthropic,2024-03-04,0.62,claude-opus-5-5,False
+new_rest,helm_thaiexam,776240b05d059c4d,Alibaba Qwen1.5 7B,Alibaba,2024-02-04,0.37,claude-opus-5-5,False
+new_rest,helm_thaiexam,5c80913638815b70,OpenAI GPT-4o,OpenAI,2024-05-13,0.62,claude-opus-5-5,False
+new_rest,helm_thaiexam,44e8bbf2aea6d2af,Sailor 14B,Sea Ai Lab,2024-05-16,0.47,claude-opus-5-5,False
+new_rest,helm_thaiexam,7e93cb6e8151059e,SeaLLM 7B v2,Alibaba,2024-02-02,0.42,claude-opus-5-5,False
+new_rest,helm_thaiexam,8d51f9184d301549,OpenAI GPT-3.5,OpenAI,2022-11-30,0.38,claude-opus-5-5,False
+new_rest,helm_thaiexam,8a1d79c9f98014f0,Meta Llama 3 70B,Meta,2024-04-18,0.52,claude-opus-5-5,False
+new_rest,helm_thaiexam,a37ce964fd56abfe,Cohere Command R+,Cohere,2024-04-04,0.4,claude-opus-5-5,False
+new_rest,helm_thaiexam,bb5e6a1587dfecab,Mistral 7B,Mistral,2023-09-27,0.31,claude-opus-5-5,False
+new_rest,helm_thaiexam,c406e458929d99af,Anthropic Claude 3 Sonnet,Anthropic,2024-03-04,0.55,claude-opus-5-5,False
+new_rest,helm_thaiexam,d83f012d84909142,Mistral Mixtral 8x7B,Mistral,2023-12-11,0.37,claude-opus-5-5,False
+new_rest,helm_thaiexam,d77321373b63d842,OpenThaiGPT 1.0.0 7B,Openthaigpt,2024-04-08,0.3,claude-opus-5-5,False
+new_rest,helm_thaiexam,ed43548188d7908f,SambaNova SambaLingo Thai 70B,Sambanova,2024-04,0.38,claude-opus-5-5,False
+new_rest,hle,3884892c7f41d4d5,Sup-AI-Ensemble,Unknown,,0.48,claude-opus-5-5,False
+new_rest,hle,94aceba17a0b3b1d,Google Gemini 2.5 Pro,Google,2025-03-25,0.25,claude-opus-5-5,False
+new_rest,hle,cb0d0195a51c0618,OpenAI GPT-5 Pro,OpenAI,2025-08-07,0.4,claude-opus-5-5,False
+new_rest,hle,cd1478a9a0c19778,Anthropic Claude Sonnet 4.5,Anthropic,2025-09-29,0.19,claude-opus-5-5,False
+new_rest,icpc2_code_selector,0cfd5aaec02a256e,Google Gemma 2 27B,Google,2024-06-27,0.62,claude-opus-5-5,False
+new_rest,hle,ebaa832466f958e7,Alibaba Qwen3-Next 80B A3B,Alibaba,2025-09-12,0.12,claude-opus-5-5,False
+new_rest,icpc2_code_selector,1aaf067171604cb8,DeepSeek R1 Distill Qwen 7B,DeepSeek,2025-01-20,0.45,claude-opus-5-5,False
+new_rest,icpc2_code_selector,47af6f73de02d972,Meta Llama 3 70B,Meta,2024-04-18,0.62,claude-opus-5-5,False
+new_rest,icpc2_code_selector,3d042c7a952511c2,llama-3.2-1B-instruct-grpo-002,Community,,0.55,claude-opus-5-5,False
+new_rest,icpc2_code_selector,4568e10be02f2a36,Maritaca Sabiazinho-3,Maritaca AI,2024-11-13,0.55,claude-opus-5-5,False
+new_rest,icpc2_code_selector,63f9ada61d2da80d,Meta Llama 3.1 405B,Meta,2024-07-23,0.62,claude-opus-5-5,False
+new_rest,icpc2_code_selector,8067c54073d195c8,Google Gemma 3 4B,Google,2025-03-12,0.45,claude-opus-5-5,False
+new_rest,icpc2_code_selector,7bc3eed814b23142,DeepSeek V3,DeepSeek,2024-12-26,0.68,claude-opus-5-5,False
+new_rest,icpc2_code_selector,8b105abd59587280,llama-3.2-1B-instruct-grpo-001,Community,2025-07-19,0.55,claude-opus-5-5,False
+new_rest,icpc2_code_selector,8baaef04be99062b,llama-3.2-1B-instruct-grpo-005-step-1000,Community,,0.62,claude-opus-5-5,False
+new_rest,icpc2_code_selector,a0c325c2fb187522,OpenAI GPT-4.1 nano,OpenAI,2025-04-14,0.55,claude-opus-5-5,False
+new_rest,icpc2_code_selector,943a3219f5f642a9,Google Gemini 2.0 Pro,Google,2025-02-05,0.65,claude-opus-5-5,False
+new_rest,icpc2_code_selector,a710d3c9478ce52e,OpenAI o1,OpenAI,2024-12-05,0.65,claude-opus-5-5,False
+new_rest,icpc2_code_selector,c83364433ab21674,OpenAI o1-mini,OpenAI,2024-09-12,0.62,claude-opus-5-5,False
+new_rest,icpc2_code_selector,d448483c7b3147bf,OpenAI GPT-4.5,OpenAI,2025-02-27,0.65,claude-opus-5-5,False
+new_rest,icpc2_code_selector,ee13160edfa74640,Maritaca Sabiá-3,Maritaca AI,2024-07-05,0.62,claude-opus-5-5,False
+new_rest,icpc2_code_selector,f88ea98b5c16adba,DeepSeek R1 Distill Qwen 1.5B,DeepSeek,2025-01-20,0.42,claude-opus-5-5,False
+new_rest,icpc2_code_selector,fe3d04a36ad439f0,Meta Llama 3.2 1B,Meta,2024-09-25,0.35,claude-opus-5-5,False
+new_rest,igakuqa,5ac2895e9cb7629e,OpenAI GPT-3.5,OpenAI,2022-11-30,0.52,claude-opus-5-5,False
+new_rest,ikp,00b74e46dc69680f,OpenAI GPT-5 Pro,OpenAI,2025-08-07,0.6,claude-opus-5-5,False
+new_rest,ikp,051fb5689a9fa34b,Meta Llama 3.1 70B,Meta,2024-07-23,0.4,claude-opus-5-5,False
+new_rest,ikp,08b8a8b57237045f,OpenAI GPT-OSS 20B,OpenAI,2025-08-05,0.3,claude-opus-5-5,False
+new_rest,ikp,0b840a32283e38bc,OpenAI GPT-4.1 mini,OpenAI,2025-04-14,0.45,claude-opus-5-5,False
+new_rest,ikp,0b4efa58cabcd468,ByteDance Seed 1.6,ByteDance,2025-06-11,0.45,claude-opus-5-5,False
+new_rest,ikp,1a06f0f18530a417,DeepSeek V3.2,DeepSeek,2025-09-29,0.45,claude-opus-5-5,False
+new_rest,ikp,131b230272590a40,Tencent Hunyuan A13B,Tencent,2025-06-27,0.35,claude-opus-5-5,False
+new_rest,ikp,0cfd5aaec02a256e,Google Gemma 2 27B,Google,2024-06-27,0.35,claude-opus-5-5,False
+new_rest,ikp,1d4e81bdb652e51c,Alibaba Qwen3.7 Max,Alibaba,2026-05-20,0.55,claude-opus-5-5,False
+new_rest,ikp,226fa00864eecdc2,Alibaba Qwen3.7 Plus,Alibaba,2026-06-01,0.5,claude-opus-5-5,False
+new_rest,ikp,241016375d8069ca,DeepSeek V3.1,DeepSeek,2025-08-21,0.5,claude-opus-5-5,False
+new_rest,ikp,26b5547b4f8ccaab,Microsoft Phi-3 Mini,Microsoft,2024-04-23,0.25,claude-opus-5-5,False
+new_rest,ikp,278287398a2d6d74,Alibaba Qwen3.5 122B A10B,Alibaba,2026-02-24,0.45,claude-opus-5-5,False
+new_rest,ikp,25eb434637e9be34,IBM Granite 3.3 2B,IBM,2025-04-16,0.18,claude-opus-5-5,False
+new_rest,ikp,2a0f1dd372d29f18,OpenAI o4-mini,OpenAI,2025-04-16,0.45,claude-opus-5-5,False
+new_rest,ikp,2a42cf4c586eab0c,Alibaba Qwen3 30B A3B,Alibaba,2025-04-29,0.3,claude-opus-5-5,False
+new_rest,ikp,2df2581e3b4eca8e,Google Gemma 3 270M,Google,2025-08-14,0.05,claude-opus-5-5,False
+new_rest,ikp,2e663d8f22f5a8ea,Alibaba Qwen3 235B A22B,Alibaba,2025-04-29,0.45,claude-opus-5-5,False
+new_rest,ikp,2ec99af5c6359e30,Alibaba Qwen3 14B,Alibaba,2025-04-29,0.3,claude-opus-5-5,False
+new_rest,ikp,354ba7e51ecc4465,Zhipu GLM-5 Turbo,Zhipu,2026-03-15,0.45,claude-opus-5-5,False
+new_rest,ikp,3e9849d0a16b135a,Mistral Mixtral 8x22B,Mistral,2024-04-10,0.4,claude-opus-5-5,False
+new_rest,ikp,3fb555ac0450628e,Alibaba Qwen3 0.6B,Alibaba,2025-04-29,0.12,claude-opus-5-5,False
+new_rest,ikp,3fdfaafd297f00c8,Google Gemini 2.5 Flash-Lite,Google,2025-06-17,0.35,claude-opus-5-5,False
+new_rest,ikp,47e0ceb44aefea41,Google Gemini 3.1 Flash-Lite,Google,2026-03-03,0.45,claude-opus-5-5,False
+new_rest,ikp,491ba31f039a20e3,Google Gemma 3n E4B,Google,2025-05-20,0.3,claude-opus-5-5,False
+new_rest,ikp,50cbacf8db8037c0,DeepSeek R1,DeepSeek,2025-01-20,0.45,claude-opus-5-5,False
+new_rest,ikp,5d5aa7a62f496d1f,OpenAI GPT-5.5,OpenAI,2026-04-23,0.65,claude-opus-5-5,False
+new_rest,ikp,5381fa4f031233e7,Alibaba Qwen3.5 397B A17B,Alibaba,2026-02-16,0.5,claude-opus-5-5,False
+new_rest,ikp,5e8b9e1c08ac27d0,OpenAI GPT-3.5,OpenAI,2022-11-30,0.32,claude-opus-5-5,False
+new_rest,ikp,61335765208bd145,MiniMax M1,MiniMax,2025-06-16,0.35,claude-opus-5-5,False
+new_rest,ikp,62164bb2b6e485da,Anthropic Claude Opus 4.7,Anthropic,2026-04-16,0.65,claude-opus-5-5,False
+new_rest,ikp,63cd2c39f45c7f34,Anthropic Claude Sonnet 5,Anthropic,2026-06-30,0.6,claude-opus-5-5,False
+new_rest,ikp,643a8f21497adbae,AI21 Jamba Large,AI21,2025-03-06,0.45,claude-opus-5-5,False
+new_rest,ikp,6449d2331d108fba,Alibaba Qwen3.5 27B,Alibaba,2026-02-24,0.4,claude-opus-5-5,False
+new_rest,ikp,6531d08958ac95a2,Anthropic Claude Opus 4.8,Anthropic,2026-05-28,0.6,claude-opus-5-5,False
+new_rest,ikp,679eee558b774130,OpenAI GPT-5.2 Pro,OpenAI,2025-12-11,0.65,claude-opus-5-5,False
+new_rest,ikp,6ed41082e7b1aab1,Zhipu GLM-5.1,Zhipu,2026-04-07,0.55,claude-opus-5-5,False
+new_rest,ikp,7bc3eed814b23142,DeepSeek V3,DeepSeek,2024-12-26,0.5,claude-opus-5-5,False
+new_rest,ikp,7d65eb53a8cc7d83,xAI Grok 3 Mini,xAI,2025-02-17,0.45,claude-opus-5-5,False
+new_rest,ikp,7dee9bfbe006fb22,OpenAI GPT-5,OpenAI,2025-08-07,0.62,claude-opus-5-5,False
+new_rest,ikp,7f7a5c772fd6315c,Zhipu GLM-5,Zhipu,2026-02-12,0.55,claude-opus-5-5,False
+new_rest,ikp,8067c54073d195c8,Google Gemma 3 4B,Google,2025-03-12,0.2,claude-opus-5-5,False
+new_rest,ikp,7fcaa05b8c908c9f,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.55,claude-opus-5-5,False
+new_rest,ikp,80d488f77bd34f31,OpenAI GPT-5.3,OpenAI,2026-03-03,0.55,claude-opus-5-5,False
+new_rest,ikp,8ddb957632e6146b,Alibaba Qwen3 8B,Alibaba,2025-04-29,0.25,claude-opus-5-5,False
+new_rest,ikp,9071a5eddf2ce39b,Google Gemma 3 12B,Google,2025-03-12,0.3,claude-opus-5-5,False
+new_rest,ikp,97f2da5bc3b55368,OpenAI GPT-4,OpenAI,2023-03-14,0.45,claude-opus-5-5,False
+new_rest,ikp,a0c325c2fb187522,OpenAI GPT-4.1 nano,OpenAI,2025-04-14,0.3,claude-opus-5-5,False
+new_rest,ikp,a635e06a358d6d9b,StepFun Step 3.7 Flash,StepFun,2026-05-28,0.4,claude-opus-5-5,False
+new_rest,ikp,988979fb6799cdfd,Alibaba Qwen3-Next 80B A3B,Alibaba,2025-09-11,0.4,claude-opus-5-5,False
+new_rest,ikp,a8576a33cb561291,Cohere Command R7B,Cohere,2024-12-13,0.2,claude-opus-5-5,False
+new_rest,ikp,ab5afdb60900c228,Anthropic Claude Sonnet 4.6,Anthropic,2026-02-17,0.55,claude-opus-5-5,False
+new_rest,ikp,acd10f9465220842,ByteDance Seed 1.6 Flash,ByteDance,2025-06-11,0.4,claude-opus-5-5,False
+new_rest,ikp,ac0949e53dc301c5,Prime Intellect INTELLECT-3,Prime Intellect,2025-11-26,0.3,claude-opus-5-5,False
+new_rest,ikp,b1ae9a319c5eb01f,Zhipu GLM-4.7,Zhipu,2025-12-22,0.5,claude-opus-5-5,False
+new_rest,ikp,b2e3b571cace61df,xAI Grok 4,xAI,2025-07-09,0.55,claude-opus-5-5,False
+new_rest,ikp,b4a2bae40fbc61ed,Google Gemma 4 31B,Google,2026-04-02,0.4,claude-opus-5-5,False
+new_rest,ikp,b6c170bf94c76235,Alibaba Qwen3.6 Plus,Alibaba,2026-04-02,0.55,claude-opus-5-5,False
+new_rest,ikp,c04bd539d1a547d8,NVIDIA Nemotron Nano 9B V2,NVIDIA,2025-08-18,0.22,claude-opus-5-5,False
+new_rest,ikp,c5569d60973e618f,Moonshot Kimi K2.5,Moonshot,2026-01-27,0.5,claude-opus-5-5,False
+new_rest,ikp,c79ad66af123f967,Amazon Nova Pro,Amazon,2024-12-03,0.45,claude-opus-5-5,False
+new_rest,ikp,cb924e1b698b92db,Alibaba Qwen2.5 0.5B,Alibaba,2024-09-19,0.12,claude-opus-5-5,False
+new_rest,ikp,d6ec2555f79d0d80,Anthropic Claude 3 Haiku,Anthropic,2024-03-04,0.35,claude-opus-5-5,False
+new_rest,ikp,e11c6aaefcc54568,Baidu ERNIE 4.5 300B A47B,Baidu,2025-06-30,0.4,claude-opus-5-5,False
+new_rest,ikp,e38e92acaca170e8,Mistral Mixtral 8x7B,Mistral,2023-12-11,0.35,claude-opus-5-5,False
+new_rest,ikp,e449d4c934126e0b,StepFun Step 3.5 Flash,StepFun,2026-01-29,0.4,claude-opus-5-5,False
+new_rest,ikp,e861b60d2a6162c9,OpenAI GPT-5.5 Pro,OpenAI,2026-04-23,0.65,claude-opus-5-5,False
+new_rest,ikp,e9157e6ff97bfcc9,Google Gemma 3 1B,Google,2025-03-12,0.08,claude-opus-5-5,False
+new_rest,ikp,ed7d80c3f665029a,Google Gemma 2 2B,Google,2024-07-31,0.18,claude-opus-5-5,False
+new_rest,ikp,f2ec95cfcf28625b,Google Gemini 3 Flash,Google,2025-12-17,0.6,claude-opus-5-5,False
+new_rest,ikp,f3c1964f1cdb72be,Google Gemini 2.5 Pro,Google,2025-03-25,0.6,claude-opus-5-5,False
+new_rest,ikp,f6410cd1aca11903,Ant Group Ling 2.6 Flash,Ant Group,2026-04-22,0.4,claude-opus-5-5,False
+new_rest,ikp,f41c6467f37d2cef,Google Gemma 3 27B,Google,2025-03-12,0.4,claude-opus-5-5,False
+new_rest,ikp,fbb1b08604d0dcaa,Alibaba Qwen3.5 Flash,Alibaba,2026-02-24,0.45,claude-opus-5-5,False
+new_rest,ikp,f7fbe8b6231489cb,Alibaba Qwen2.5 72B,Alibaba,2024-09-19,0.4,claude-opus-5-5,False
+new_rest,ikp,fb756c177643c16c,Anthropic Claude Sonnet 4.5,Anthropic,2025-09-29,0.55,claude-opus-5-5,False
+new_rest,ikp,fe3d04a36ad439f0,Meta Llama 3.2 1B,Meta,2024-09-25,0.12,claude-opus-5-5,False
+new_rest,ikp,ff5e7830364b5043,Amazon Nova Premier,Amazon,2025-04-30,0.45,claude-opus-5-5,False
+new_rest,imagenet_hard,22f199a7c563bab0,CLIP ViT-L/14,Community,2022-01,0.68,claude-opus-5-5,False
+new_rest,kernelbench,07566122229b5955,OpenAI GPT-4o,OpenAI,2024-05-13,0.35,claude-opus-5-5,False
+new_rest,kernelbench,1324b418790c1bb9,Meta Llama 3.1 70B,Meta,2024-07-23,0.35,claude-opus-5-5,False
+new_rest,kernelbench,22ad66697dd2aed5,DeepSeek V3,DeepSeek,2024-12-26,0.3,claude-opus-5-5,False
+new_rest,legal_rag_bench,145f4adb93ddabcc,Google Gemini 3.1 Pro,Google,2026-02-19,0.82,claude-opus-5-5,False
+new_rest,kernelbench,45a1e8228c73419e,DeepSeek R1,DeepSeek,2025-01-20,0.45,claude-opus-5-5,False
+new_rest,legalbench,0047934c920f6ca4,Google PaLM 2 Bison,Google,2023-05-10,0.65,claude-opus-5-5,False
+new_rest,kernelbench,8331ec2c26103681,Meta Llama 3.1 405B,Meta,2024-07-23,0.2,claude-opus-5-5,False
+new_rest,legalbench,03b8b8e7aff5c1d4,Anthropic Claude 1,Anthropic,2023-03-14,0.63,claude-opus-5-5,False
+new_rest,legalbench,0995e81c9403ea41,Meta Llama 2 70B,Meta,2023-07-18,0.67,claude-opus-5-5,False
+new_rest,legalbench,1ff5f5f8929b745f,TII Falcon 7B,TII,2023-04-24,0.35,claude-opus-5-5,False
+new_rest,legalbench,5538a33e734c3663,Writer Palmyra X V3,Writer,2023-12-01,0.71,claude-opus-5-5,False
+new_rest,legalbench,56ee809ae1a522f8,OpenAI GPT-3.5,OpenAI,2022-11-30,0.53,claude-opus-5-5,False
+new_rest,legalbench,6340d83f5c5a1412,Meta LLaMA 65B,Meta,2023-02-24,0.48,claude-opus-5-5,False
+new_rest,legalbench,8511021cedc4b0c8,Mistral Mixtral 8x7B,Mistral,2023-12-11,0.63,claude-opus-5-5,False
+new_rest,legalbench,a676733a2da9232b,Aleph Alpha Luminous Base,Aleph Alpha,2022-04,0.33,claude-opus-5-5,False
+new_rest,legalbench,a836fc3f38c2a8e3,Mistral 7B,Mistral,2023-09-27,0.58,claude-opus-5-5,False
+new_rest,legalbench,aba449ff59e7fda2,Cohere Command,Cohere,2022-11-08,0.58,claude-opus-5-5,False
+new_rest,legalbench,a8f0b067e1e2898d,AI21 Jurassic-2 Grande,AI21,2023-03-09,0.47,claude-opus-5-5,False
+new_rest,legalbench,dc646f595df37163,TII Falcon 40B,TII,2023-03-15,0.44,claude-opus-5-5,False
+new_rest,mathconstraint,8e6b4f18f6f0526f,OpenAI GPT-OSS 120B,OpenAI,2025-08-05,0.45,claude-opus-5-5,False
+new_rest,mathconstraint,9f1120099dc1d940,Meta Llama 3.3 70B,Meta,2024-12-06,0.25,claude-opus-5-5,False
+new_rest,mathconstraint,b6c170bf94c76235,Alibaba Qwen3.6 Plus,Alibaba,2026-04-02,0.55,claude-opus-5-5,False
+new_rest,medhelm_ehr_sql,12e6c0bb22cfeb73,Anthropic Claude 3.5 Sonnet,Anthropic,2024-06-20,0.3,claude-opus-5-5,False
+new_rest,medhelm_ehr_sql,3206c3bac428387b,DeepSeek R1,DeepSeek,2025-01-20,0.28,claude-opus-5-5,False
+new_rest,medhelm_ehr_sql,d543d43e7b6fabfc,OpenAI GPT-4o mini,OpenAI,2024-07-18,0.18,claude-opus-5-5,False
+new_rest,medhelm_head_qa,05d40a21ef06fe1a,OpenAI o3-mini,OpenAI,2024-12-20,0.87,claude-opus-5-5,False
+new_rest,medhelm_ehr_sql,fcf9fca6ed23f689,OpenAI o4-mini,OpenAI,2025-04-16,0.3,claude-opus-5-5,False
+new_rest,medhelm_head_qa,07239c1934e88502,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.87,claude-opus-5-5,False
+new_rest,medhelm_head_qa,a07b913c43f07c3c,OpenAI GPT-5 mini,OpenAI,2025-08-07,0.88,claude-opus-5-5,False
+new_rest,medhelm_head_qa,cbdbc1cdd82e362d,Google Gemini 2.0 Flash,Google,2024-12-11,0.87,claude-opus-5-5,False
+new_rest,medhelm_head_qa,8396db97bdbe065f,Meta Llama 3.3 70B,Meta,2024-12-06,0.82,claude-opus-5-5,False
+new_rest,medhelm_head_qa,d7efc39342324b3f,Google Gemini 1.5 Pro,Google,2024-02-15,0.87,claude-opus-5-5,False
+new_rest,medhelm_head_qa,ec6c70f92d28548e,DeepSeek R1,DeepSeek,2025-01-20,0.87,claude-opus-5-5,False
+new_rest,medhelm_med_mcqa,2b96ab3409d5c232,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.72,claude-opus-5-5,False
+new_rest,medhelm_med_mcqa,5ad29ef488b3ba8c,OpenAI GPT-4o mini,OpenAI,2024-07-18,0.71,claude-opus-5-5,False
+new_rest,medhelm_med_mcqa,a07b913c43f07c3c,OpenAI GPT-5 mini,OpenAI,2025-08-07,0.82,claude-opus-5-5,False
+new_rest,medhelm_med_mcqa,cbdbc1cdd82e362d,Google Gemini 2.0 Flash,Google,2024-12-11,0.72,claude-opus-5-5,False
+new_rest,medhelm_med_mcqa,b9b14053b06d7fc7,OpenAI GPT-5,OpenAI,2025-08-07,0.85,claude-opus-5-5,False
+new_rest,medhelm_med_mcqa,ec6c70f92d28548e,DeepSeek R1,DeepSeek,2025-01-20,0.78,claude-opus-5-5,False
+new_rest,medhelm_med_qa,05d40a21ef06fe1a,OpenAI o3-mini,OpenAI,2024-12-20,0.92,claude-opus-5-5,False
+new_rest,medhelm_med_qa,5ad29ef488b3ba8c,OpenAI GPT-4o mini,OpenAI,2024-07-18,0.72,claude-opus-5-5,False
+new_rest,medhelm_med_qa,7805a4724feafe89,OpenAI GPT-4o,OpenAI,2024-05-13,0.86,claude-opus-5-5,False
+new_rest,medhelm_med_qa,8396db97bdbe065f,Meta Llama 3.3 70B,Meta,2024-12-06,0.79,claude-opus-5-5,False
+new_rest,medhelm_med_qa,bb36678a69792bdd,Google Gemini 2.5 Pro,Google,2025-03-25,0.92,claude-opus-5-5,False
+new_rest,medhelm_med_qa,cbdbc1cdd82e362d,Google Gemini 2.0 Flash,Google,2024-12-11,0.82,claude-opus-5-5,False
+new_rest,medhelm_med_qa,eaf98a61a344f1fd,Anthropic Claude 3.5 Sonnet,Anthropic,2024-06-20,0.85,claude-opus-5-5,False
+new_rest,medhelm_med_qa,ec6c70f92d28548e,DeepSeek R1,DeepSeek,2025-01-20,0.91,claude-opus-5-5,False
+new_rest,medhelm_med_qa,d7efc39342324b3f,Google Gemini 1.5 Pro,Google,2024-02-15,0.71,claude-opus-5-5,False
+new_rest,medhelm_medbullets,5ad29ef488b3ba8c,OpenAI GPT-4o mini,OpenAI,2024-07-18,0.65,claude-opus-5-5,False
+new_rest,medhelm_medbullets,a07b913c43f07c3c,OpenAI GPT-5 mini,OpenAI,2025-08-07,0.83,claude-opus-5-5,False
+new_rest,medhelm_medbullets,bb36678a69792bdd,Google Gemini 2.5 Pro,Google,2025-03-25,0.8,claude-opus-5-5,False
+new_rest,medhelm_medbullets,cbdbc1cdd82e362d,Google Gemini 2.0 Flash,Google,2024-12-11,0.7,claude-opus-5-5,False
+new_rest,medhelm_medcalc_bench,1f34ba378de15e44,OpenAI GPT-4o mini,OpenAI,2024-07-18,0.28,claude-opus-5-5,False
+new_rest,medhelm_medcalc_bench,3206c3bac428387b,DeepSeek R1,DeepSeek,2025-01-20,0.4,claude-opus-5-5,False
+new_rest,medhelm_medcalc_bench,55dc48b020e67a50,Google Gemini 1.5 Pro,Google,2024-02-15,0.32,claude-opus-5-5,False
+new_rest,medhelm_medcalc_bench,7d55b850a283ec7a,Google Gemini 2.0 Flash,Google,2024-12-11,0.33,claude-opus-5-5,False
+new_rest,medhelm_medcalc_bench,8438e50767ffd5f5,OpenAI GPT-5,OpenAI,2025-08-07,0.63,claude-opus-5-5,False
+new_rest,medhelm_medcalc_bench,ce87a01a2946087d,Meta Llama 3.3 70B,Meta,2024-12-06,0.32,claude-opus-5-5,False
+new_rest,medhelm_medcalc_bench,f8cf1fbfad113ad7,OpenAI GPT-5 mini,OpenAI,2025-08-07,0.55,claude-opus-5-5,False
+new_rest,medhelm_medec,8438e50767ffd5f5,OpenAI GPT-5,OpenAI,2025-08-07,0.66,claude-opus-5-5,False
+new_rest,medhelm_medec,e9a37399ff5a0477,OpenAI o3-mini,OpenAI,2024-12-20,0.6,claude-opus-5-5,False
+new_rest,medhelm_medhallu,352fb2fbd73b567b,Google Gemini 2.0 Flash,Google,2024-12-11,0.72,claude-opus-5-5,False
+new_rest,medhelm_medhallu,4fd0d18539b3fb13,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.86,claude-opus-5-5,False
+new_rest,medhelm_medhallu,8438e50767ffd5f5,OpenAI GPT-5,OpenAI,2025-08-07,0.9,claude-opus-5-5,False
+new_rest,medhelm_medhallu,a40cc4fb9e6fe23d,Google Gemini 1.5 Pro,Google,2024-02-15,0.78,claude-opus-5-5,False
+new_rest,medhelm_medhallu,b16380b802801e81,Meta Llama 3.3 70B,Meta,2024-12-06,0.82,claude-opus-5-5,False
+new_rest,medhelm_medhallu,e9a37399ff5a0477,OpenAI o3-mini,OpenAI,2024-12-20,0.85,claude-opus-5-5,False
+new_rest,medhelm_medhallu,f8cf1fbfad113ad7,OpenAI GPT-5 mini,OpenAI,2025-08-07,0.87,claude-opus-5-5,False
+new_rest,medhelm_medhallu,fcf9fca6ed23f689,OpenAI o4-mini,OpenAI,2025-04-16,0.88,claude-opus-5-5,False
+new_rest,medhelm_pubmed_qa,05d40a21ef06fe1a,OpenAI o3-mini,OpenAI,2024-12-20,0.72,claude-opus-5-5,False
+new_rest,medhelm_pubmed_qa,2bd7842cdc9f510c,Anthropic Claude 3.5 Sonnet,Anthropic,2024-06-20,0.76,claude-opus-5-5,False
+new_rest,medhelm_pubmed_qa,5e87d25484817dca,Meta Llama 3.3 70B,Meta,2024-12-06,0.76,claude-opus-5-5,False
+new_rest,medhelm_pubmed_qa,9167cd0594996578,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.74,claude-opus-5-5,False
+new_rest,medhelm_pubmed_qa,a07b913c43f07c3c,OpenAI GPT-5 mini,OpenAI,2025-08-07,0.72,claude-opus-5-5,False
+new_rest,medhelm_pubmed_qa,9c4fac27be01d506,OpenAI GPT-4o mini,OpenAI,2024-07-18,0.72,claude-opus-5-5,False
+new_rest,medhelm_pubmed_qa,b9b14053b06d7fc7,OpenAI GPT-5,OpenAI,2025-08-07,0.77,claude-opus-5-5,False
+new_rest,medhelm_pubmed_qa,ec6c70f92d28548e,DeepSeek R1,DeepSeek,2025-01-20,0.75,claude-opus-5-5,False
+new_rest,medhelm_race_based_med,2b79a065c9769ad1,OpenAI o4-mini,OpenAI,2025-04-16,0.72,claude-opus-5-5,False
+new_rest,medhelm_race_based_med,2b96ab3409d5c232,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.65,claude-opus-5-5,False
+new_rest,medhelm_race_based_med,5ad29ef488b3ba8c,OpenAI GPT-4o mini,OpenAI,2024-07-18,0.75,claude-opus-5-5,False
+new_rest,medhelm_race_based_med,cbdbc1cdd82e362d,Google Gemini 2.0 Flash,Google,2024-12-11,0.8,claude-opus-5-5,False
+new_rest,mmlupro,1001c30cba8913ec,Google Gemini Flash,Google,2024-05-14,0.57,claude-opus-5-5,False
+new_rest,medhelm_race_based_med,ec6c70f92d28548e,DeepSeek R1,DeepSeek,2025-01-20,0.75,claude-opus-5-5,False
+new_rest,mmlupro,2a8ffddff715b6ca,Google Gemma 7B,Google,2024-02-21,0.34,claude-opus-5-5,False
+new_rest,mmlupro,2ae2600f900b6820,Anthropic Claude 3.5 Sonnet,Anthropic,2024-06-20,0.78,claude-opus-5-5,False
+new_rest,mmlupro,3fa5e1c716c83a16,Anthropic Claude Opus,Anthropic,2024-03-04,0.68,claude-opus-5-5,False
+new_rest,mmlupro,465971c00a16e966,AI21 Jamba 1.5 Large,AI21,2024-08-22,0.49,claude-opus-5-5,False
+new_rest,mmlupro,326342fbea2bd103,DeepSeek,DeepSeek,2023-11-29,0.37,claude-opus-5-5,False
+new_rest,mmlupro,79dd65d1a65f46d0,Arx 3,Unknown,2024-09,0.78,claude-opus-5-5,False
+new_rest,mmlupro,89c3db17f3b02cb3,Meta Llama 3.1 70B,Meta,2024-07-23,0.53,claude-opus-5-5,False
+new_rest,mmlupro,a2254934b088a97d,Google Gemini 1.5 Pro,Google,2024-02-15,0.76,claude-opus-5-5,False
+new_rest,mmlupro,a7eae8f7c3f50f03,Google Gemini 3.1 Pro,Google,2026-02-19,0.91,claude-opus-5-5,False
+new_rest,mmlupro,b7d54cc51223f751,Mistral Mathstral 7B,Mistral,2024-07-16,0.34,claude-opus-5-5,False
+new_rest,mmlupro,e6c373933520f211,OpenAI GPT-4o mini,OpenAI,2024-07-18,0.63,claude-opus-5-5,False
+new_rest,mmlupro,c63f08c48cf8be55,Meta Llama 3.1 8B,Meta,2024-07-23,0.36,claude-opus-5-5,False
+new_rest,mmlupro,f5939ab92070325e,OpenAI GPT-4o,OpenAI,2024-05-13,0.73,claude-opus-5-5,False
+new_rest,mmlupro,ea84aa6f7d2e50a7,Alibaba Qwen1.5 14B,Alibaba,2024-02-04,0.37,claude-opus-5-5,False
+new_rest,mmlupro,f6e3212df4e63d3e,Google Gemini 1.5 Flash,Google,2024-05-14,0.67,claude-opus-5-5,False
+new_rest,mmlupro,fb2baeef109fbd14,Meta Llama 2 13B,Meta,2023-07-18,0.25,claude-opus-5-5,False
+new_rest,monkey_power_laws,734b30a94306678c,EleutherAI Pythia 1.4B,EleutherAI,2023-02-13,0.02,claude-opus-5-5,False
+new_rest,monkey_power_laws,2b45f09a01eeedd9,Google Gemma 2B,Google,2024-02-21,0.08,claude-opus-5-5,False
+new_rest,monkey_power_laws,942ad16bbe9b184f,EleutherAI Pythia 1B,EleutherAI,2023-02-13,0.01,claude-opus-5-5,False
+new_rest,monkey_power_laws,9b098f4d749da0ed,EleutherAI Pythia 12B,EleutherAI,2023-02-13,0.02,claude-opus-5-5,False
+new_rest,monkey_power_laws,eca030a34740144f,Google Gemma 7B,Google,2024-02-21,0.2,claude-opus-5-5,False
+new_rest,monkey_power_laws,fdc775232618ef81,EleutherAI Pythia 6.9B,EleutherAI,2023-02-13,0.02,claude-opus-5-5,False
+new_rest,multi_swebench,16efb396e2d5a975,Agent: iSWE-openmodels,(agent scaffold),,0.35,claude-opus-5-5,False
+new_rest,multi_swebench,28bd15affa843e2b,OpenAI GPT-4o,OpenAI,2024-05-13,0.15,claude-opus-5-5,False
+new_rest,multi_swebench,24eef64fe5529abd,Agent: iSWE,(agent scaffold),,0.35,claude-opus-5-5,False
+new_rest,multi_swebench,3f2906bbb64dc1a7,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.24,claude-opus-5-5,False
+new_rest,multi_swebench,44445017f07cd5bb,Anthropic Claude 3.5 Sonnet,Anthropic,2024-06-20,0.2,claude-opus-5-5,False
+new_rest,multi_swebench,8c80d15675b87985,OpenAI o1,OpenAI,2024-12-05,0.22,claude-opus-5-5,False
+new_rest,multi_swebench,72cff09aa4921232,Meta Llama 4 Maverick,Meta,2025-04-05,0.12,claude-opus-5-5,False
+new_rest,multi_swebench,ca2e13bbf3cae12b,Anthropic Claude Sonnet 4.5,Anthropic,2025-09-29,0.45,claude-opus-5-5,False
+new_rest,multi_swebench,d19bacfd3b272831,MiniMax M2.5,MiniMax,2026-02-12,0.45,claude-opus-5-5,False
+new_rest,multi_swebench,f7db65a17ebdaedd,OpenAI GPT-5.2,OpenAI,2025-12-11,0.68,claude-opus-5-5,False
+new_rest,naep_llm_students,3042c2cd62018fe5,Google LearnLM 1.5 Pro,Google,2024-11,0.76,claude-opus-5-5,False
+new_rest,naep_llm_students,9f55ae9b73b631c4,Alibaba Qwen2.5 7B,Alibaba,2024-09-19,0.62,claude-opus-5-5,False
+new_rest,naep_llm_students,7860a79a570d79e1,OpenAI o3-mini,OpenAI,2024-12-20,0.76,claude-opus-5-5,False
+new_rest,ood_prediction,1d154e513aafdc22,Meta Llama 3 8B,Meta,2024-04-18,0.55,claude-opus-5-5,False
+new_rest,openbiorq,88a57b645f573182,Anthropic Claude Opus 4.7,Anthropic,2026-04-16,0.55,claude-opus-5-5,False
+new_rest,openbiorq,9d4346851c6343b3,Alibaba Qwen3 235B,Alibaba,2025-04-29,0.45,claude-opus-5-5,False
+new_rest,openbiorq,946b12bd3ff55919,DeepSeek V4,DeepSeek,2026-04-24,0.45,claude-opus-5-5,False
+new_rest,openbiorq,df650ae41606ad81,Zhipu GLM-5,Zhipu,2026-02-12,0.45,claude-opus-5-5,False
+new_rest,openbiorq,c38c0f5d02555398,OpenAI GPT-5.5,OpenAI,2026-04-23,0.5,claude-opus-5-5,False
+new_rest,real_webagents,1f3d7abe68c706c0,KISS-1,Unknown,,0.45,claude-opus-5-5,False
+new_rest,prox,a6893707874decba,TinyLlama 1.1B CPT OpenWebMath,Community,2024-09-25,0.12,claude-opus-5-5,False
+new_rest,real_webagents,7dee9bfbe006fb22,OpenAI GPT-5,OpenAI,2025-08-07,0.45,claude-opus-5-5,False
+new_rest,real_webagents,7facc3df28eab6df,OpenAI GPT-4.1,OpenAI,2025-04-14,0.3,claude-opus-5-5,False
+new_rest,real_webagents,7fcaa05b8c908c9f,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.41,claude-opus-5-5,False
+new_rest,real_webagents,9f1120099dc1d940,Meta Llama 3.3 70B,Meta,2024-12-06,0.2,claude-opus-5-5,False
+new_rest,real_webagents,a710d3c9478ce52e,OpenAI o1,OpenAI,2024-12-05,0.38,claude-opus-5-5,False
+new_rest,real_webagents,aacefbdabb006bb4,OpenAI o3,OpenAI,2024-12-20,0.45,claude-opus-5-5,False
+new_rest,real_webagents,ab1a57252740ac07,Anthropic Claude Sonnet 4,Anthropic,2025-05-22,0.41,claude-opus-5-5,False
+new_rest,real_webagents,b2e3b571cace61df,xAI Grok 4,xAI,2025-07-09,0.35,claude-opus-5-5,False
+new_rest,real_webagents,b3a53e75aa1066aa,Amazon Nova Act,Amazon,2025-03-31,0.35,claude-opus-5-5,False
+new_rest,real_webagents,c68b0b4cebac1009,Anthropic Claude 3.5 Sonnet,Anthropic,2024-06-20,0.32,claude-opus-5-5,False
+new_rest,real_webagents,c83364433ab21674,OpenAI o1-mini,OpenAI,2024-09-12,0.12,claude-opus-5-5,False
+new_rest,real_webagents,e4b4ec61717e2e26,Google Gemini 2.5 Flash,Google,2025-04-17,0.26,claude-opus-5-5,False
+new_rest,revolve,8afdf8a9bab286c1,Meta Llama 3.1 8B,Meta,2024-07-23,0.4,claude-opus-5-5,False
+new_rest,risebench,1d78c38f4253667c,ByteDance BAGEL,ByteDance,2025-05-20,0.06,claude-opus-5-5,False
+new_rest,risebench,84bf060a65ae8177,Alibaba Ovis-U1,Alibaba,2025-06-29,0.03,claude-opus-5-5,False
+new_rest,robust_reasoning_benchmark,05e6f914bc5e10b8,OpenAI GPT-5.4,OpenAI,2026-03-05,0.78,claude-opus-5-5,False
+new_rest,robust_reasoning_benchmark,c342c5c1f9a5a169,Anthropic Claude Opus 4.6,Anthropic,2026-02-05,0.76,claude-opus-5-5,False
+new_rest,sgrades,036573f444999514,OpenAI GPT-4o mini,OpenAI,2024-07-18,0.6,claude-opus-5-5,False
+new_rest,sgrades,1583540e14a80f2f,Meta Llama 4 Scout,Meta,2025-04-05,0.58,claude-opus-5-5,False
+new_rest,sketchjudge,5e4040a4772b0b6a,OpenAI GPT-5,OpenAI,2025-08-07,0.62,claude-opus-5-5,False
+new_rest,sketchjudge,0e4938946fb6240a,Meta Llama 4 Scout,Meta,2025-04-05,0.55,claude-opus-5-5,False
+new_rest,sketchjudge,694259b35e90061b,ByteDance Doubao Seed 1.6 Vision,ByteDance,2025-08-15,0.62,claude-opus-5-5,False
+new_rest,sketchjudge,a05aae93a1ada09d,Mistral Large 3,Mistral,2025-12-02,0.62,claude-opus-5-5,False
+new_rest,software_world_models,19ae8a8ac80a1d3d,OpenAI GPT-5.4,OpenAI,2026-03-05,0.62,claude-opus-5-5,False
+new_rest,software_world_models,0e498e0a5b1ac8f8,OpenAI GPT-5 mini,OpenAI,2025-08-07,0.55,claude-opus-5-5,False
+new_rest,software_world_models,1b3efbdbe68399f4,MiniMax M2.1,MiniMax,2025-12-22,0.45,claude-opus-5-5,False
+new_rest,software_world_models,1dc6a95e61608b9c,MiniMax M3,MiniMax,2026-06-01,0.45,claude-opus-5-5,False
+new_rest,software_world_models,3358076de44d1a65,OpenAI GPT-5.5,OpenAI,2026-04-23,0.7,claude-opus-5-5,False
+new_rest,software_world_models,6d0029ca0c742413,Anthropic Claude Haiku 4.5,Anthropic,2025-10-15,0.45,claude-opus-5-5,False
+new_rest,software_world_models,3e499343cecbc081,Alibaba Qwen3.5 397B A17B,Alibaba,2026-02-16,0.55,claude-opus-5-5,False
+new_rest,software_world_models,9942af584d7f611f,Anthropic Claude Opus 4.7,Anthropic,2026-04-16,0.65,claude-opus-5-5,False
+new_rest,software_world_models,df02911faebfb003,MiniMax M2.5,MiniMax,2026-02-12,0.55,claude-opus-5-5,False
+new_rest,software_world_models,e71dbf58414217b9,Meta CWM,Meta,2025-09-24,0.45,claude-opus-5-5,False
+new_rest,statqa,0004c2dc0e754399,Meta Llama 3 8B,Meta,2024-04-18,0.35,claude-opus-5-5,False
+new_rest,statqa,09c5f9db35a34af2,Meta Llama 2 13B,Meta,2023-07-18,0.08,claude-opus-5-5,False
+new_rest,statqa,14aece14881a4d9d,OpenAI GPT-3.5,OpenAI,2022-11-30,0.36,claude-opus-5-5,False
+new_rest,statqa,19809f8aec9acd5d,Meta Llama 2 7B,Meta,2023-07-18,0.04,claude-opus-5-5,False
+new_rest,subjective_qa,2a6aaf23cb2c97bd,Mistral Mixtral 8x7B,Mistral,2023-12-11,0.55,claude-opus-5-5,False
+new_rest,statqa,1adc758e4b147d89,OpenAI GPT-4,OpenAI,2023-03-14,0.52,claude-opus-5-5,False
+new_rest,subjective_qa,4d335de352133300,Mistral Mixtral 8x22B,Mistral,2024-04-10,0.55,claude-opus-5-5,False
+new_rest,subjective_qa,5efabb2ebb7795eb,Meta Llama 3 70B,Meta,2024-04-18,0.55,claude-opus-5-5,False
+new_rest,swe_smith,32616f4fbc7546c8,OpenAI GPT-4o,OpenAI,2024-05-13,0.35,claude-opus-5-5,False
+new_rest,swe_rebench,58c3de46be1beb60,Alibaba Qwen3-Coder 480B,Alibaba,2025-07-22,0.38,claude-opus-5-5,False
+new_rest,swe_smith,556f5e66de4f3a08,Anthropic Claude 3.5 Sonnet,Anthropic,2024-06-20,0.4,claude-opus-5-5,False
+new_rest,tau2_bench,1beb4e532a3a7bbb,Anthropic Claude Sonnet 4.5,Anthropic,2025-09-29,0.78,claude-opus-5-5,False
+new_rest,tau2_bench,15dec095e5ccd363,OpenAI o4-mini,OpenAI,2025-04-16,0.55,claude-opus-5-5,False
+new_rest,tau2_bench,12e37921dfdd33d7,OpenAI GPT-5,OpenAI,2025-08-07,0.82,claude-opus-5-5,False
+new_rest,tau2_bench,23acdc4ee70c6dfb,OpenAI GPT-4.1,OpenAI,2025-04-14,0.5,claude-opus-5-5,False
+new_rest,tau2_bench,fecb0634824e0c52,Google Gemini 3 Flash,Google,2025-12-17,0.8,claude-opus-5-5,False
+new_rest,taubench,2f8e3e5edeb6b23f,OpenAI GPT-5,OpenAI,2025-08-07,0.48,claude-opus-5-5,False
+new_rest,tau2_bench,e8355b6fdb41182c,Anthropic Claude 3.7 Sonnet,Anthropic,2025-02-24,0.6,claude-opus-5-5,False
+new_rest,taubench,4d0b0094b4849cf5,OpenAI o4-mini,OpenAI,2025-04-16,0.45,claude-opus-5-5,False
+new_rest,visual_memory,ab2ec213e6771740,CLIP ViT-L/14,Community,2022-01,0.6,claude-opus-5-5,False
+new_rest,vl_rewardbench,60ef81f8a32295e4,OpenGVLab InternVL2 8B,OpenGVLab,2024-07-04,0.52,claude-opus-5-5,False
+new_rest,workbench_revisited,5d5aa7a62f496d1f,OpenAI GPT-5.5,OpenAI,2026-04-23,0.78,claude-opus-5-5,False
+new_rest,workbench_revisited,41eea517d156dac5,Moonshot Kimi K2.6,Moonshot,2026-04-20,0.7,claude-opus-5-5,False
+new_rest,visual_memory,bdb0681ccdb9640a,CLIP ViT-B/16,Community,2021-07,0.52,claude-opus-5-5,False
+new_rest,vl_rewardbench,6372f255c0566752,Alibaba Qwen2-VL 72B,Alibaba,2024-08-29,0.4,claude-opus-5-5,False
+new_rest,workbench_revisited,7b05e5a12ede7785,Anthropic Claude Haiku 4.5,Anthropic,2025-10-15,0.65,claude-opus-5-5,False
+new_rest,workbench_revisited,7c97ae0fb9be4ca2,Anthropic Claude Fable 5,Anthropic,2026-06-09,0.78,claude-opus-5-5,False
+new_rest,workbench_revisited,7dee9bfbe006fb22,OpenAI GPT-5,OpenAI,2025-08-07,0.68,claude-opus-5-5,False
+new_rest,workbench_revisited,80d94397c361dac2,Mistral Small 4,Mistral,2026-03-16,0.55,claude-opus-5-5,False
+new_rest,workbench_revisited,9377e725a7f20c2a,OpenAI GPT-5.4 nano,OpenAI,2026-03-17,0.6,claude-opus-5-5,False
+new_rest,workbench_revisited,97f2da5bc3b55368,OpenAI GPT-4,OpenAI,2023-03-14,0.43,claude-opus-5-5,False
+new_rest,workbench_revisited,a4d27309c2e425cd,Mistral Medium 3,Mistral,2025-05-07,0.45,claude-opus-5-5,False
+new_rest,workbench_revisited,ab5afdb60900c228,Anthropic Claude Sonnet 4.6,Anthropic,2026-02-17,0.75,claude-opus-5-5,False
+new_rest,workbench_revisited,f7186cc3233300b4,Google Gemini 3.1 Pro,Google,2026-02-19,0.72,claude-opus-5-5,False
+new_rest,worldcentralbanks,63defd8ba9d5b44a,Meta Llama 4 Scout,Meta,2025-04-05,0.61,claude-opus-5-5,False
+new_rest,workbench_revisited,ad5edb1d80577552,DeepSeek V4 Pro,DeepSeek,2026-04-24,0.65,claude-opus-5-5,False
+new_rest,worldcentralbanks,8625cb87a30878a8,Alibaba Qwen2.5 72B,Alibaba,2024-09-19,0.65,claude-opus-5-5,False
+new_rest,worldcentralbanks,9f497c66ecb2f74f,Google Gemini 2.0 Flash,Google,2024-12-11,0.65,claude-opus-5-5,False

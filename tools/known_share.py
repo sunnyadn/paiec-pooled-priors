@@ -34,7 +34,7 @@ def reliability(S, resp, rng):
     if "n_items" in S and S.n_items.notna().all():
         noise = np.mean(S.accuracy * (1 - S.accuracy) / (S.n_items - 1))
         return float(1 - noise / S.accuracy.var(ddof=0)), "binomial noise from n_items"
-    return 1.0, "none given (rel = 1; the share is a lower bound)"
+    return 1.0, "none given (rel = 1; uncorrected share, too high if the true reliability is below 1)"
 
 
 def main():

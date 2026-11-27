@@ -19,23 +19,18 @@ for i, (e, o) in enumerate(zip(E, O)):
                      estimate=est, answered_by=by if est is not None else '', benchmark_has_calibration_example=e['bench'] in calib))
 
 EL = {(e['bench'], e['subject_id']): e for e in json.load(open('data/llm/extra/eligible.json'))}
-for k, r in json.load(open('data/llm/extra/results.json'))['results'].items():
-    if r['status'] == 'untried': continue
-    e = EL[tuple(k.split('|', 1))]
-    rows.append(dict(set='new', bench=e['bench'], subject_id=e['subject_id'], **{m: e['subject'].get(m, '') for m in META},
-                     estimate=r.get('estimate'), answered_by=r.get('answered_by') or '', benchmark_has_calibration_example=False))
-
-# The 357 eligible pairs the first run left out at random, estimated after the competition with the same prompt (report Section 4)
-if os.path.exists('data/llm/extra/results_rest.json'):
-    for k, r in json.load(open('data/llm/extra/results_rest.json'))['results'].items():
+# new: the frozen run order; new_rest: the other eligible pairs, estimated after the competition with the same prompt (report Section 4)
+for s, path in (('new', 'data/llm/extra/results.json'), ('new_rest', 'data/llm/extra/results_rest.json')):
+    if s == 'new_rest' and not os.path.exists(path): continue
+    for k, r in json.load(open(path))['results'].items():
         if r['status'] == 'untried': continue
         e = EL[tuple(k.split('|', 1))]
-        rows.append(dict(set='new_rest', bench=e['bench'], subject_id=e['subject_id'], **{m: e['subject'].get(m, '') for m in META},
+        rows.append(dict(set=s, bench=e['bench'], subject_id=e['subject_id'], **{m: e['subject'].get(m, '') for m in META},
                          estimate=r.get('estimate'), answered_by=r.get('answered_by') or '', benchmark_has_calibration_example=False))
 
 with open(f'{OUT}/forecasts.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-for s in ('main', 'new'):
+for s in dict.fromkeys(x['set'] for x in rows):
     r = [x for x in rows if x['set'] == s]
     print(s, 'pairs', len(r), 'benchmarks', len({x['bench'] for x in r}), 'with estimate', sum(x['estimate'] is not None for x in r),
           '| without a calibration example', sum(not x['benchmark_has_calibration_example'] for x in r))

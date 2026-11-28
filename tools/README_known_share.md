@@ -1,6 +1,6 @@
 # How much of a benchmark does a language model know in advance?
 
-`known_share.py` asks Claude, with the subject prior of the submission, for the accuracy of every system already measured on a benchmark. It reports the share of the benchmark's reliable differences between systems that these estimates contain before the benchmark is run (Appendix A of the report), with a 90% bootstrap interval over systems, and the share of pairs of systems the estimates put in the measured order.
+`known_share.py` asks Claude, with the subject prior of the submission, for the accuracy of every system already measured on a benchmark. It reports the share of the benchmark's reliable differences between systems that these estimates contain before the benchmark is run (Section 4 and Figure 1 of the report), with a 90% bootstrap interval over systems, and the share of pairs of systems the estimates put in the measured order.
 
 ```bash
 python tools/known_share.py --items items.json --systems systems.csv --responses responses.csv --out estimates.csv

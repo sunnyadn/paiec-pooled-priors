@@ -1,5 +1,5 @@
 """Share of a benchmark's reliable differences between systems that the deployed subject prior anticipates before
-the benchmark is run (Appendix A of the report). Usage and input formats: tools/README_known_share.md."""
+the benchmark is run (Section 4 and Figure 1 of the report). Usage and input formats: tools/README_known_share.md."""
 import argparse, json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd

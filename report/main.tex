@@ -10,11 +10,12 @@
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{float}
 \makeatletter
 \renewcommand{\@noticestring}{Technical report, Predictive AI Evaluation Competition (PAIEC) 2026.}
 \makeatother
 
-\title{Before an AI System Answers Anything,\\ a Language Model Knows How Well It Will Do}
+\title{How Much of a Benchmark Do Language Models Already Know?}
 
 \author{%
   Siwei Shan\thanks{Equal contribution.}\\
@@ -33,106 +34,150 @@
 \maketitle
 
 \begin{abstract}
-Given an AI system's graded answers to a few questions of a benchmark, we predict whether it answers each remaining question correctly. The hardest case is before it has answered any, because the predictor does not yet know how strong the system is. A language model such as Claude does. We give it the system's name and a few of the benchmark's questions, ask for the system's accuracy, and use that as the starting probability that the system's answers then update. On 44 public benchmarks that no part of our development touched, the estimate's typical error is 13 accuracy points, against 25 for guessing 50\%, and it is as accurate as eight of the system's own answers. On the hidden benchmarks of the Predictive AI Evaluation Competition (PAIEC), starting from it lowered the error before the first answer on six of the seven benchmarks. It is the largest single gain in our predictor. Without the system's name it is barely better than a guess.
+We predict if an AI system will answer each question of a benchmark correctly, starting before it answers any question. A language model already knows how strong many named systems are. We give Claude the name of a system and a few sample questions, and Claude estimates the accuracy of the system. The graded answers of the system then update this estimate. On seven public benchmarks, the estimates explain 50 to 89\% of the variance in accuracy between systems, after we remove measurement noise and with no results of these benchmarks in the prompt. This share shows the builders of a benchmark how much of its ranking of systems was predictable before any system ran on it. Before the first answer, the estimate is as accurate as four to eight graded answers. In the Predictive AI Evaluation Competition at NeurIPS 2026, it decreased the error before the first answer on six of seven hidden benchmarks. We release a script that measures this share for other benchmarks with at least 25 measured systems.
 \end{abstract}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.9\linewidth]{fig_hidden_b0.pdf}
-\caption{Error before the first answer on the competition's hidden benchmarks. Each dot is one distinct system--benchmark pair from the five live runs that start from the language model's estimate. Three pairs appeared in more than one run and are averaged. Without the estimate the predictor answers one half and scores 0.250 on every pair. 33 of 39 pairs fall below that line (blue), 6 above it (red).}
-\label{fig:hidden}
+\includegraphics{F1_known_share.pdf}
+\caption{\textbf{Before any results, Claude's estimates explain 50 to 89\% of the reliable differences between systems on a benchmark.} Each row is a benchmark with at least 25 systems. The line is the 90\% interval.}
+\label{fig:known}
 \end{figure}
 
 \section{Introduction}
 \label{sec:intro}
 
-The Predictive AI Evaluation Competition asks how likely an AI system is to answer each question (item) of an unseen benchmark correctly. We call a system under a given configuration a subject. Predictions are scored after the subject reveals 0, 1, 3, 7, 15 and 31 of its own answers, by the Brier area under that learning curve (ALC; the Brier score is the squared error of a predicted probability). Budgets 0 to 3 carry half of the weight, and that is where predictors lose most. With no answers yet, a predictor cannot tell a system that answers nearly everything from one that answers half.
+The Predictive AI Evaluation Competition asks for the probability that an AI system answers each question of an unseen benchmark correctly. The system reveals its graded answers one at a time. The competition scores the predictions after 0, 1, 3, 7, 15 and 31 answers.
 
-Our idea is to ask a language model. It has read about most named AI systems, so it can say how often a given system will succeed before the system answers anything. We turn its estimate into a prior that the system's own answers then update. Our contributions:
+The score uses the Brier score, which is the squared error of a predicted probability. The final score is the area under this learning curve (ALC). The budgets of 0, 1 and 3 answers carry half of its weight, and the error is largest there.
+
+With no answers yet, a predictor cannot see the difference between a system that answers almost all questions correctly and one that answers half.
+
+Our idea is to ask a language model. A language model can estimate how often a named system will succeed before the system answers anything. We make a prior from this estimate, and the answers of the system then update the prior (Figure~\ref{fig:method}).
+
+We call a system under a given configuration a subject, and one subject on one benchmark a case. These are our contributions.
 \begin{itemize}
-\item \textbf{The finding} (Section~\ref{sec:prior}): a language model knows roughly how strong a named AI system is, and the knowledge comes from the system's identity.
-\item \textbf{The effect} (Sections~\ref{sec:ablate} and~\ref{sec:online}): starting from its estimate helps most before the first answer, on the hidden benchmarks and on public ones untouched by development.
-\item \textbf{A reusable kit}: the predictor, a simulator of the competition protocol, every cached language-model output, and 1,157 accuracy forecasts (757 on the main public benchmarks, 400 on 44 newer ones) that other methods can be scored on.
+\item \textbf{The finding} (Section~\ref{sec:prior}). Language models know how strong a named AI system is. They order 77 to 80\% of the pairs of systems on a benchmark correctly. An order by release date, newest first, gets 64\%.
+\item \textbf{Where it comes from.} For Claude, with the same sample questions in the prompt, the name of the system carries almost all of this knowledge. On the public score table of Epoch AI, systems released after the training cutoff are ordered less well, but still better than by release date. A regression on name features, without a language model, loses about as much, so newer systems are also harder to order.
+\item \textbf{The effect} (Sections~\ref{sec:ablate} and~\ref{sec:online}). A predictor that starts from the estimate gains most before the first answer, in simulation and in the competition.
+\item \textbf{A reusable kit.} We release the predictor, a simulator of the competition, the cached language-model outputs and a script that measures how much of a benchmark a language model knows. We also release 1,514 accuracy forecasts, 757 on competition benchmarks and 757 on new benchmarks, on which other methods can be scored.
 \end{itemize}
 
-\paragraph{Related work.} The organisers' Bayesian Linguistic Evaluator also starts from a language model's estimate, but it asks for every target response separately and revises the estimate in the prompt. We ask once per subject and benchmark and update the estimate numerically. Language models have also been asked to forecast benchmark scores from task descriptions \cite{park2025}, and missing scores can be completed from a model's other scores \cite{zeng2026}. We use such a forecast as the prior of an item-level predictor. Methods that predict from few items usually assume items already calibrated on many models \cite{polo2024tiny,hofmann2025,vivek2023,truong2025}, which a new benchmark lacks. In measurement terms, the task is a Rasch model \cite{rasch1960,lord1980} fitted online from very few responses, as in adaptive testing \cite{vanderlinden2010}, and our prior is the collateral information that sets an examinee's starting ability \cite{mislevy1987}.
+\paragraph{Related work.} The Bayesian Linguistic Evaluator of the organisers asks a language model about each response separately. We ask for each case, not for each response, and the graded answers then update a Beta prior. Park et al.\ ask language models to forecast benchmark scores from task descriptions \cite{park2025}. Zeng and Papailiopoulos complete the missing scores of a model from its other scores, and a language model does better there with real names than with anonymised names \cite{zeng2026}.
+
+Methods that predict from a few questions usually need questions that are already calibrated on many models \cite{polo2024tiny,hofmann2025,vivek2023}, or they learn the difficulty of a question from its text \cite{truong2025}. In the same competition, Ergun et al.\ start from a weak Beta prior that they choose from public counts \cite{ergun2026}.
 
 \section{Task}
 \label{sec:task}
 
-For each subject--benchmark pair, items are split 50/50 into an acquisition pool and an evaluation pool. Acquisition items stream past, and the predictor decides which to reveal, up to 31. Predictions on the evaluation pool are scored at budgets $b \in \{0,1,3,7,15,31\}$ with weights $0.1, 0.2, 0.2, 0.2, 0.2, 0.1$, and the ALC is averaged over pairs. The predictor sees the answers revealed for every pair in a run, each marked correct or wrong, and it sees item text and subject attributes, never reference answers.
+For each case, the competition splits the questions 50/50 into an acquisition pool and an evaluation pool. The acquisition questions come to the predictor as a stream. The predictor decides which of these questions to reveal, that is, for which questions it gets the graded answer. It can reveal up to 31. The competition scores the predictions on the evaluation pool at budgets $b \in \{0,1,3,7,15,31\}$ with weights $0.1, 0.2, 0.2, 0.2, 0.2, 0.1$, and averages the ALC over the cases.
+
+The predictor sees the revealed answers of every case in a run, each marked correct or wrong. It also sees the question text and the attributes of the subject. It never sees the reference answers.
 
 \section{Method}
 \label{sec:method}
 
-\paragraph{Subject prior.} We ask Claude Opus~5.5 what share of the benchmark's items the subject answers correctly, given up to eight sample items and the subject's name, provider, release date, harness and reasoning effort. Eight solved examples from public benchmarks precede the question and fix the scale. The estimate $q_s$ is shrunk toward one half, $m_s = 0.5 + 0.75\,(q_s - 0.5)$, and acts as a Beta prior with four pseudo-counts:
-\begin{equation}
-\hat\mu_s = \frac{\sum_{j \in R_s} y_{sj} + 4\, m_s}{|R_s| + 4},
-\end{equation}
-where $R_s$ is the set of items $s$ has revealed.
+\begin{figure}[t]
+\centering
+\includegraphics{F0_method.pdf}
+\caption{\textbf{A language model turns a system's name and a few questions into an accuracy estimate with two uses.} The inputs contain no results of the target case.}
+\label{fig:method}
+\end{figure}
 
-\paragraph{The rest of the predictor.} It has five parts. The first four set the prediction, which is clipped to $[0.01, 0.99]$, and the fifth chooses which items are revealed.
+\paragraph{The estimate.} We ask Claude Opus~5.5 what fraction of the questions of the benchmark the subject answers correctly. The prompt has two parts.
 \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
-\item \emph{One subject on the benchmark.} With fewer than ten revealed answers from other subjects, the predictor uses the subject's own answers: $\hat\mu_s$ above, or without a subject prior the success rate with two pseudo-counts at one half.
-\item \emph{Item ratings.} Opus estimates from the item text alone the probability that a typical current language model answers it correctly. It gives a number from 0 to 100, which is clipped to 2--98 and turned into a logit $z$. Before the first answer, without a subject prior, the prediction keeps a quarter of this probability's distance from one half. After that the predictor adds $g\,z$ to the subject's rate, on the probability scale, with $z$ standardised against the ratings of the revealed items and $g$ fitted by ridge regression of answer residuals on $z$ over a fixed subset of at most 60 revealed items, chosen by a hash of their text so that every worker uses the same ones. When other subjects share the benchmark, $g$ is fitted on this benchmark's items alone.
-\item \emph{Other subjects on the benchmark.} The subject's rate is pulled toward the other subjects' pooled success rate $\mu$ (not $\hat\mu_s$) with eight pseudo-counts. The subject prior then adds a shift. On the logit scale, $\mu$ moves by half the difference between the language model's estimate for this subject and its mean estimate for the others. The resulting change in probability is added, scaled by $8/(n+8)$, where $n$ counts the subject's own revealed answers, so the shift fades as they arrive.
-\item \emph{Similar and identical items.} A revealed item's residual is its outcome (1 if correct, 0 if wrong) minus the rate of the subject who revealed it. Each item adds a weighted mean of the residuals of its 30 most similar revealed items, by cosine similarity of character 3- to 5-grams. More similar and more often revealed items weigh more, and the mean is shrunk toward zero. When other subjects answered the same item, the prediction moves on the logit scale toward their answers by one Newton step of a Rasch model for that item's shift, started at zero.
-\item \emph{Acquisition.} The rule reveals each streamed item that no other subject has revealed yet, and every item once the items left to stream are no more than the answers left to reveal. It never looks at outcomes.
+\item The target. Up to eight sample questions of the benchmark, and the name, provider, release date, harness and reasoning effort of the subject.
+\item The scale. Eight calibration examples, each with questions of a public benchmark, a system and its measured accuracy.
 \end{itemize}
-Section~\ref{sec:ablate} switches the two language-model parts off in turn.
+Eight competition benchmarks supply one calibration example each. Only for these eight benchmarks does the prompt contain a result of the target benchmark.
 
+\paragraph{The update.} The prediction is a weighted average of the estimate and the graded answers, where the estimate counts as four answers. We first shrink the estimate $q_s$ toward one half, $m_s = 0.5 + 0.75\,(q_s - 0.5)$. After the subject has revealed the set $R_s$ of questions, with outcomes $y_{sj}$ equal to 1 if correct and 0 if wrong, the prediction is
+\begin{equation}
+\hat\mu_s = \frac{\sum_{j \in R_s} y_{sj} + 4\, m_s}{|R_s| + 4}.
+\end{equation}
+
+\paragraph{The rest of the predictor.} Four more parts set the prediction (Appendix~\ref{app:predictor}).
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item Item ratings. The language model estimates how hard each question is for a typical system.
+\item Other subjects. The answers of other subjects on the same benchmark.
+\item Similar questions. The answers to questions with similar text.
+\item Identical questions. The answers of other subjects to the same question.
+\end{enumerate}
+A fifth part chooses which questions to reveal.
 
 \section{The language model knows the system}
 \label{sec:prior}
 
-We measured the prior on public benchmarks, against each subject's true accuracy. We express its error as the number $n$ of the subject's own answers whose Laplace estimate $(k+1)/(n+2)$ has the same mean squared error.
+\paragraph{How we score the estimate.} We count how many of its own graded answers a subject needs to match the language model. In other words, $n^*$ is the number of own answers with the same expected squared error. With $n$ random answers, $k$ of them correct, a simple estimate is $(k+1)/(n+2)$. For the estimate $m$ and the true accuracy $a$, the language model is worth
+\begin{equation}
+n^* = \min\Bigl\{n : \mathrm{E}\Bigl[\bigl(\tfrac{k+1}{n+2} - a\bigr)^2\Bigr] \le \mathrm{E}\bigl[(m - a)^2\bigr]\Bigr\}
+\end{equation}
+answers, where $k$ is binomial and the expectations run over the cases of a set.
 
-\begin{table}[t]
+\begin{figure}[t]
 \centering
-\caption{Error of the estimated accuracy of a system on a benchmark, before the system answers anything. This is the RMSE of the accuracy estimate against the system's true accuracy, not the Brier score of Figures~\ref{fig:hidden} and~\ref{fig:gap}. Lower is better. The blocks are different samples, so compare rows only within a block. Full table in Appendix~\ref{app:prior}.}
-\label{tab:prior}
-\small
-\begin{tabular}{lc}
-\toprule
-Estimate & Error \\
-\midrule
-\multicolumn{2}{l}{\emph{277 pairs with an identifiable system, from 24 public benchmarks}} \\
-Guess 50\% & 0.197 \\
-Average accuracy of all systems on the other benchmarks & 0.199 \\
-Language model (Opus 5.5, or Sonnet and Haiku where Opus gives no number) & \textbf{0.168} \\
-\midrule
-\midrule
-\multicolumn{2}{l}{\emph{400 pairs from 44 newer benchmarks that no part of our development touched}} \\
-Guess 50\% & 0.247 \\
-Language model (as above) & \textbf{0.133} \\
-\midrule
-\multicolumn{2}{l}{\emph{An earlier sample of 71 pairs}} \\
-Guess 50\% & 0.217 \\
-Opus 5.5 & 0.141 \\
-\quad with the system's name, provider and date hidden & 0.211 \\
-\quad with the benchmark named in the prompt & 0.136 \\
-Haiku 5.5 & 0.185 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics{T1_worth.pdf}
+\caption{\textbf{Before any answers, the estimate is as accurate as four to eight of the system's own graded answers.} The bars show the error of the accuracy estimate. Lower is better.}
+\label{fig:worth}
+\end{figure}
 
-Table~\ref{tab:prior} shows the result. On the 400 pairs from 44 benchmarks that no part of our development touched, the estimate's typical error is 13 accuracy points against 25 for guessing 50\%, which makes it worth eight of the subject's own answers. On the 277 named pairs from the 24 public benchmarks that supply no calibration example, the deployed prior is worth four of the subject's own answers (90\% interval 0 to 10, bootstrap over benchmarks). Priors from data alone do not work before the first answer: the average benchmark's accuracy is worth nothing on these pairs, and so is a subject's level fitted on its other public benchmarks.
+\paragraph{Two sets of cases.} We use two sets of public cases (Table~\ref{tab:sets}). The competition cases are the 277 cases of the 24 competition benchmarks that supply no calibration example. We used most of these benchmarks in development. The new set comes from 49 benchmarks that we downloaded after the final submission. Its first run has 400 cases from 44 of them, and a second run added 357 more.
 
-\paragraph{Where the knowledge comes from.} The bottom rows of Table~\ref{tab:prior} answer this. When we hide the subject's name, provider and release date, the estimate falls almost to the constant, so the value comes from knowing which system it is. When we name the benchmark, which the deployed prompt never does, the estimate barely changes, so we found no sign that it retrieves a stored score for this benchmark. A stronger language model knows more: Haiku is worth three answers, Sonnet and Opus seven. What it lacks is how hard the benchmark is, which is why a calibration example on the same benchmark raises its worth to twelve answers. Table~\ref{tab:prior_full} in Appendix~\ref{app:prior} lists every answer count. A check on systems released after the language model's training cutoff is in Section~\ref{sec:limits}.
+\paragraph{The estimate is worth four to eight answers.} On the 277 competition cases, the RMSE of the estimate is 0.17, against 0.20 for a guess of 50\%. This is worth four answers (Figure~\ref{fig:worth}a). On the 400 new cases of the first run, the RMSE is 0.13, against 0.25, and the estimate is worth eight answers (Figure~\ref{fig:worth}b).
+
+Two priors use data alone, the mean accuracy on other benchmarks and the level of the subject on other benchmarks. On the 277 competition cases, both are worth no answers (Table~\ref{tab:prior_full}).
+
+\paragraph{The share known in advance.} This share is the part of the true differences between systems that the estimates explain. On one benchmark, let $e$ be the estimate errors after we remove their mean, $a$ the true accuracies and $r$ the split-half reliability of the accuracies. The share is
+\begin{equation}
+K = 1 - \frac{\operatorname{Var}(e)}{r\,\operatorname{Var}(a)}.
+\end{equation}
+The factor $r$ removes the noise from the finite number of questions. Because the mean error is removed, $K$ scores the order and spacing of the systems, not their level.
+
+On seven benchmarks with at least 25 systems, the share is 50 to 89\% (Figure~\ref{fig:known}). All these systems were released before the training cutoff of Claude. The script \texttt{tools/known\_share.py} in the release computes the share for other benchmarks.
+
+\paragraph{Other language models also know the system.} We gave the same prompt with eight sample questions to GPT-6.2 Sol, Gemini~4 Carbon and Claude Opus~5.5. We used 357 of the 400 first-run cases, those with systems released before the cutoff of all three models. These cases give 4,181 pairs of systems. Each model orders 77 to 80\% of them correctly, against 64\% for the order by release date (Figure~\ref{fig:order}a).
+
+\begin{figure}[t]
+\centering
+\includegraphics{F2_ordering.pdf}
+\caption{\textbf{Language models order most pairs of systems correctly, and for Claude the name of the system gives almost all of this.} The two panels use different sets of cases, so compare rows only within a panel. Gray rows use no language model.}
+\label{fig:order}
+\end{figure}
+
+\paragraph{The knowledge comes from the name.} With only the name of the system, Claude orders 81.7\% of the pairs correctly, against 82.0\% with the full description (Figure~\ref{fig:order}b). The difference is under half a point (90\% interval $-0.6$ to $+1.1$). Without the name, provider and release date, the estimate is almost as poor as a constant (Table~\ref{tab:prior_full}). This test uses the 666 cases of both runs with an exact release date before March 2026, and every variant sees the same five sample questions.
+
+\paragraph{Claude does more than read the name.} We fitted a regression on features of each system. They are the parameter count, tier words such as mini or pro and the version from the name, and the provider and release date. Unlike Claude, this regression learns from the scores of other systems. It orders 74.4\% of the pairs correctly. Claude with only the name orders 7 points more (90\% interval 6 to 13).
+
+\paragraph{Part of the knowledge comes from training data.} To test this, we used an older model, GPT-4.1, whose training cutoff is June 2024. Many systems in our data came later. On the competition and new benchmarks, it orders 21 points more pairs correctly than the release date before its cutoff, and 4 points fewer after it. Here each benchmark counts once (Table~\ref{tab:cutoff}).
+
+\begin{figure}[t]
+\centering
+\includegraphics{F3_cutoff.pdf}
+\caption{\textbf{For systems released after the training cutoff, the language models order fewer pairs correctly, but more than the release date.} The regression on name features drops about as much, so newer systems are also harder to order from their names. The bottom row uses published scores on other benchmarks.}
+\label{fig:cutoff}
+\end{figure}
+
+\paragraph{Newer systems are harder to order, with or without a language model.} The public score table of Epoch AI \cite{epoch2026} lists 44 systems released after the cutoff of Opus and GPT-6.2 Sol. For this table, the prompt names the benchmark and shows no sample questions. For the newer systems, Opus orders fewer pairs correctly, and the regression on name features drops about as much (Figure~\ref{fig:cutoff}). Opus still orders 8 points more pairs correctly than the release date (90\% interval 5 to 12, 26 benchmarks).
+
+Published scores on other benchmarks, which the language models do not see, order the newer systems best (83\%).
+
+\paragraph{More than a general level.} The scores of a model across benchmarks are low-dimensional \cite{ruan2024,zeng2026}. So we predicted the accuracy of each system on a benchmark from two general factors of the system, fitted on its scores on other benchmarks. Adding the estimate of the language model cuts the squared error of this prediction by 42\% (90\% interval 29 to 52, on 383 cases of the new set).
+
+\paragraph{Systems, not questions.} On four of five large benchmarks, the estimates of Opus explain 69 to 91\% of the differences between systems, but its ratings explain only 7 to 42\% of the differences between questions (Figure~\ref{fig:sysq}). The exception is \texttt{ikp}, a benchmark of fact-recall questions.
 
 \section{The prior improves the predictor}
 \label{sec:ablate}
 
-To isolate the prior, we ran the submitted predictor on 90 simulated draws from the public benchmarks we developed on, the same draws for every variant, and switched its language-model parts off in turn. Each draw holds 3 to 8 subject--benchmark pairs (5.7 on average), mostly one subject per benchmark (Appendix~\ref{app:heldout}). The subject priors are real Opus calls with the deployed prompt, cached so every variant sees the same estimates.
+\paragraph{The test.} We turned the two language-model parts on and off, the subject prior and the item ratings. A draw is one simulated competition run. We ran the submitted predictor on 90 draws from the public benchmarks that we used in development. Each draw has 3 to 8 cases, mostly with one subject per benchmark. All variants use the same draws and the same cached Opus estimates.
 
 \begin{table}[t]
 \centering
-\caption{The submitted predictor on 90 simulated draws from the public benchmarks we developed on, the same draws for every variant. Differences are paired over draws ($\pm$ one standard error over draws), against the variant with both language-model parts off.}
+\caption{\textbf{The accuracy prior gives most of the gain of the submitted predictor.} ALC is the area under the Brier learning curve, and $B_0$ is the Brier score before the first answer. Lower is better.}
 \label{tab:ablate}
 \small
 \begin{tabular}{lcccc}
 \toprule
-Variant & ALC & $B_0$ & Difference & Better in \\
+Variant & ALC & $B_0$ & ALC difference & Better in \\
 \midrule
 Laplace estimate on own answers & 0.2020 & 0.250 & $+0.0008 \pm 0.0002$ & 20\% of draws \\
 Neither part & 0.2012 & 0.250 & -- & -- \\
@@ -143,33 +188,39 @@ Both (submitted) & \textbf{0.1924} & 0.216 & $-0.0088 \pm 0.0010$ & 83\% of draw
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:ablate} gives the result. Figure~\ref{fig:gap} repeats the comparison on the 44 newer benchmarks and adds the true accuracy as a starting point. With one subject per benchmark, the predictor without its language-model parts is barely better than a smoothed average of the subject's own answers. The prior is the largest part of the gain. It lowers the error at budget 0 from 0.250 to 0.221, and its effect fades by budget 7, once the subject's own answers take over.
+\paragraph{The prior gives most of the gain.} The subject prior lowers the Brier score before the first answer from 0.250 to 0.221 (Table~\ref{tab:ablate}). Each difference in the table is against the variant with neither part, paired over draws, with one standard error.
+
+\paragraph{The effect fades after about seven answers.} Figure~\ref{fig:pred}a starts the same predictor from 50\%, from the estimate, and from the true accuracy, which is the best possible start. With a good start, the error first increases, because the predictor gives the first answers too much weight. After about seven answers, the three starts give almost the same error.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\linewidth]{fig_gap.pdf}
-\caption{The submitted predictor on simulated draws from the 44 newer benchmarks of Table~\ref{tab:prior}, which no part of our development touched (30 draws, 149 pairs with an identifiable system). It starts from a 50\% guess, from the language model's estimate, or from each system's true accuracy, all through the same shrinkage toward one half. Before the first answer the language model closes 78\% of the gap. With a good starting point the error rises over the first few answers, because the predictor lets them move it too far.}
-\label{fig:gap}
+\includegraphics{F4_gap.pdf}
+\caption{\textbf{The estimate helps most before the first answer in simulation, and it also helped before the first answer on the hidden competition benchmarks.} (a) 30 simulated draws on the new benchmarks, with item ratings off. Each line is the same predictor with a different start. (b) Each dot is one hidden case before any graded answer.}
+\label{fig:pred}
 \end{figure}
-
-\paragraph{What else we tried.} We also tried to get more out of the item ratings and to learn the whole predictor from data. A fine-tuned difficulty model, a per-benchmark choice between rating sources, and one 4B network that reads every revealed answer gave no reliable improvement (Appendix~\ref{app:neg}). The difficulty model's small gain came from a single safety benchmark, and it lost on three benchmarks it had never seen.
 
 \section{Live results}
 \label{sec:online}
 
-Each formative run draws nine subject--benchmark pairs from seven benchmarks, and in our runs most benchmarks had a single subject. Raw scores swing with the draw. Three runs of the same final package scored 0.130, 0.181 and 0.164. Budget 0 still allows a paired comparison. Without the prior, our predictor says one half for every item before any answers, so its Brier score at budget 0 is 0.250 on any draw. With the prior the score was 0.199 on the 39 distinct pairs of the five runs with the prior and without item ratings (90\% interval 0.166 to 0.227, bootstrap over the seven hidden benchmarks), lower on 33 of them. Three pairs appeared in more than one run, and we average them. On these pairs the prior helped on average on six of the seven hidden benchmarks. On the seventh it made the error worse ($+0.018$, on three of its five pairs). The three runs of the final package, which add Opus item ratings, scored 0.187 on their 26 pairs. The feedback identifies benchmarks only by an anonymous code, so we cannot say which benchmark that is or why. Later budgets offer no such paired comparison. Appendix~\ref{app:runs} lists every run.
+During the competition, a formative run scored a submission on eight or nine cases from seven hidden benchmarks and gave feedback. Before the first answer, a predictor without either language-model part predicts one half for every question, with a Brier score of 0.250.
+
+Five runs used the prior without item ratings. Pooled over these runs, the Brier score before the first answer was 0.199 on 39 distinct cases (90\% interval 0.166 to 0.227). The prior lowered the error on 33 of these 39 cases (Figure~\ref{fig:pred}b), and, averaged per benchmark, on six of the seven benchmarks. Appendix~\ref{app:runs} lists every run.
 
 \section{Limitations}
 \label{sec:limits}
 
-The prior depends on the language model knowing the subject. For unnamed subjects the predictor leaves it out. In simulation on a further 15 held-out benchmarks, never used in development, the prior made no measurable difference: $-0.0011$ on those with named subjects (90\% interval $-0.009$ to $+0.007$), helping on the five where its estimate was closer to the true accuracy than one half is, and hurting on the three where it was further (Appendix~\ref{app:heldout}). On the 44 newer benchmarks, also untouched by development and with identifiable systems, it lowered the ALC from 0.212 to 0.196 over 90 simulated draws ($-0.016$, 90\% interval $-0.019$ to $-0.013$ by benchmark), better in every draw (Figure~\ref{fig:gap} shows the first 30). Systems there are further from one half, which makes a good starting estimate worth more (Appendix~\ref{app:prior}). The benchmarks of Table~\ref{tab:ablate} also served for development, so its gains may be optimistic. Online subjects were further from one half than those in the training data, and the shrinkage toward one half makes the prior too cautious for them. The live comparison spans different draws, and we did not compare against the organisers' Bayesian Linguistic Evaluator, whose default configuration failed on the current public data. We submitted a fix (\href{https://github.com/aims-foundations/paiec_baseline/pull/4}{paiec\_baseline\#4}). The method needs a paid API key, and all benchmarks we used have binary responses. Most subjects were released before the language model's training cutoff. On three systems released after it, on one public agent benchmark, the prior beat guessing, but its advantage over the average of earlier systems came from one of the three.
+\begin{enumerate}
+\item \textbf{Unknown systems.} The prior needs a system that the language model knows, and the predictor does not use it for unnamed systems. On 15 held-out benchmarks that we never used in development, 8 of them with named subjects, the prior made no measurable difference (ALC change $-0.0011$, 90\% interval $-0.009$ to $+0.007$, Appendix~\ref{app:heldout}).
+\item \textbf{Systems after the cutoff.} On Epoch's table, Opus orders the after-cutoff systems only 3 points better than the regression on name features, and the 90\% interval reaches zero. Its gain over the release date comes from ranking the Anthropic and OpenAI systems against those of other developers. Among the Anthropic and OpenAI systems alone, and among the other systems alone, it is no better than the release date.
+\item \textbf{Other models after the cutoff.} GPT-4o and GPT-4.1 did not clearly beat the release date after their cutoffs (Appendix~\ref{app:more}). For Opus on Epoch's table, we used a short neutral system prompt. GPT-6.2 Sol ran with its default system prompt, and Gemini was not tested there.
+\item \textbf{Analyses after a first look.} We chose these after we saw first results. They are the share known in advance (only the offset removed) and its threshold of 25 systems, the split by developer, the neutral rerun before the cutoff, the comparisons of Opus with the regression on name features on Epoch's table, and the comparison of the name with the full description. Because of this, we do not rank benchmarks by the share.
+\item \textbf{Weighting.} The ordering numbers of Figure~\ref{fig:order} count each pair of systems once. If each benchmark counts once instead, the three models order 71 to 76\% of the pairs correctly, and the release date 63\%.
+\item \textbf{Uncertainty.} On the competition cases, the 90\% interval of ``worth four answers'' is 0 to 10, so this number is rough.
+\item \textbf{A weak baseline.} The two-factor baseline is weak on our sparse data. It explains only 22\% of the differences between systems.
+\item \textbf{Development data.} We used the benchmarks of Table~\ref{tab:ablate} in development, so its gains may be optimistic. On one of the seven hidden benchmarks, the prior made the error worse ($+0.018$).
+\end{enumerate}
 
-\section{Reproducibility and disclosures}
-\label{sec:repro}
-
-Code, the simulator, cached language-model outputs and the logs behind every simulation are at \url{https://github.com/sunnyadn/paiec-pooled-priors}. \texttt{python reproduce.py} prints the simulation tables from the logs. With access to the gated measurement-db, the documented scripts rebuild the item files, after which \texttt{reproduce.py} recomputes Table~\ref{tab:prior} and \texttt{reproduce.py --rerun} replays the simulated draws from stored identifiers and reruns the simulations without an API key. The final Codabench submission is 1017682. The submission is two files that need only the Python standard library and NumPy. Because the platform recreates its worker processes at every budget, the predictor stores every language-model result on disk for all workers to share and caps calls per worker. Without an API key it runs on the revealed answers alone.
-
-\paragraph{Disclosures.} Training data: public measurement-db only, for development, simulation and the eight calibration examples. Pretrained models: Claude Opus~5.5 through the Anthropic API at test time, with Claude Sonnet~5.5 and Claude Haiku~5.5 as fallbacks. During development we also compared GPT and Gemini models. Development used LLM coding assistants (Claude Code and Codex).
+Appendix~\ref{sec:repro} gives the code, the reproduction steps and the disclosures.
 
 \bibliographystyle{plain}
 \begin{thebibliography}{9}
@@ -177,30 +228,127 @@ Code, the simulator, cached language-model outputs and the logs behind every sim
 \bibitem{truong2025} S.~Truong, Y.~Tu, P.~Liang, B.~Li, S.~Koyejo. Reliable and efficient amortized model-based evaluation. arXiv:2503.13335, 2025.
 \bibitem{hofmann2025} V.~Hofmann, D.~Heineman, I.~Magnusson, K.~Lo, et al. Fluid language model benchmarking. arXiv:2509.11106, 2025.
 \bibitem{vivek2023} R.~Vivek, K.~Ethayarajh, D.~Yang, D.~Kiela. Anchor Points: benchmarking models with much fewer examples. arXiv:2309.08638, 2023.
-\bibitem{rasch1960} G.~Rasch. Probabilistic Models for Some Intelligence and Attainment Tests. Danish Institute for Educational Research, 1960.
-\bibitem{lord1980} F.~M.~Lord. Applications of Item Response Theory to Practical Testing Problems. Erlbaum, 1980.
-\bibitem{vanderlinden2010} W.~J.~van der Linden and C.~A.~W.~Glas, editors. Elements of Adaptive Testing. Springer, 2010.
-\bibitem{mislevy1987} R.~J.~Mislevy. Exploiting auxiliary information about examinees in the estimation of item parameters. Applied Psychological Measurement, 11(1):81--91, 1987.
+\bibitem{ruan2024} Y.~Ruan, C.~J.~Maddison, T.~Hashimoto. Observational scaling laws and the predictability of language model performance. arXiv:2405.10938, 2024.
+
 \bibitem{park2025} J.~Park, E.~Mendes, G.~Stanovsky, A.~Ritter. Anticipatory evaluation of language models: predicting LLM benchmark scores from descriptions. arXiv:2509.20645, 2025.
+
+\bibitem{epoch2026} Epoch AI. Benchmarking hub data, \url{https://epoch.ai/data/eci_benchmarks.csv}, accessed 26 November 2026.
+
+\bibitem{ergun2026} D.~D.~Ergun, H.~Wang, B.~Tao, J.~Kollenberg, C.~Y.~Gan, et al. Fast Bayesian methods for uncertainty quantification in sparse AI evaluation. arXiv:2611.24159, 2026.
+
 \bibitem{zeng2026} Y.~Zeng, D.~Papailiopoulos. You don't need to run every eval. arXiv:2606.24020, 2026.
 \end{thebibliography}
 
 \appendix
 
-\section{Prior quality in detail}
+\section{Reproducibility and disclosures}
+\label{sec:repro}
+
+The code, the simulator, the cached language-model outputs and the simulation logs are at \url{https://github.com/sunnyadn/paiec-pooled-priors}. The command \texttt{python reproduce.py} prints the simulation tables from the logs. The command \texttt{reproduce.py --rerun} reruns the other simulations from stored draw identifiers, without an API key.
+
+With access to the gated measurement-db, the documented scripts rebuild the question files. After that, \texttt{reproduce.py} and \texttt{src/score\_forecasts.py} recompute Figure~\ref{fig:worth} and Table~\ref{tab:prior_full}, and \texttt{src/sim\_extra.py} reruns the simulations on the 44 new benchmarks.
+
+The final Codabench submission is 1017682. It needs only Python and NumPy. Without an API key, it uses only the revealed answers.
+
+\paragraph{Disclosures.} We used the public measurement-db to develop the predictor, to simulate the competition and to make the eight solved examples. At test time, the predictor called Claude Opus~5.5 through the Anthropic API, with Claude Sonnet~5.5 and Haiku~5.5 as fallbacks. During development, we also compared GPT and Gemini models, and we used the coding assistants Claude Code and Codex. Table~\ref{tab:access} gives how we called the language models for the other results.
+
+\begin{table}[H]
+\centering
+\caption{How we called the language models after the competition.}
+\label{tab:access}
+\small
+\begin{tabular}{lll}
+\toprule
+Result & Model & Access \\
+\midrule
+Figure~\ref{fig:order}a & Claude Opus~5.5 & Claude Code CLI \\
+ & GPT-6.2 Sol & OpenAI API (no number on 1 of 677 forecasts) \\
+ & Gemini~4 Carbon & Google API, 149 forecasts via the Arena API (no number on 3) \\
+Figure~\ref{fig:cutoff} & Claude Opus~5.5 & Claude Code CLI, short neutral system prompt \\
+ & GPT-6.2 Sol & Codex CLI, no web search \\
+Figure~\ref{fig:sysq} & Gemini~4 Carbon & item ratings and about half of the system forecasts via the Arena API \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 677 forecasts are the 277 competition cases and the 400 new cases of the first run. Figure~\ref{fig:order}a uses 357 of them.
+
+\section{More results on the knowledge of the language models}
+\label{app:more}
+
+\begin{table}[H]
+\centering
+\caption{The estimate adds to a two-factor model of each system. We fit two general factors per system on its other benchmarks and predict its accuracy on the target benchmark. The cells give the share of the remaining squared error that adding the estimate removes. Brackets are 90\% intervals. The case counts are for Opus. GPT-6.2 Sol and Gemini~4 Carbon have about 250 new and 98 to 104 competition cases. With factors from our sparse data, the two-factor model alone explains 22\% of the differences between systems on the new benchmarks. With factors from Epoch's table, it explains 39\%. The GPT and Gemini columns were added after the main analysis.}
+\label{tab:factors}
+\small
+\begin{tabular}{llccc}
+\toprule
+Data & Cases & Opus & GPT-6.2 Sol & Gemini~4 Carbon \\
+\midrule
+New benchmarks & 383 & 42\% [29, 52] & 38\% & 43\% \\
+Competition benchmarks & 104 & 30\% [16, 47] & 23\% & 28\% \\
+New, factors from Epoch's table & 308 & 32\% [16, 48] & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Points of pairs of systems ordered correctly above the order by release date, before and after the training cutoff of each estimator. The GPT-4o and GPT-4.1 rows use benchmarks with at least four systems in each window. For GPT-4o, the size of the drop with each benchmark counted once depends on the minimum number of systems per benchmark. In a pilot on 13 cases with systems released from June 2026, the RMSE of Opus was 0.30, against 0.32 for a guess of 50\%.}
+\label{tab:cutoff}
+\small
+\begin{tabular}{llcc}
+\toprule
+Estimator & Data and weighting & Before & After \\
+\midrule
+GPT-4o (cutoff Oct.\ 2023) & competition and new, each pair once & $+16$ & $-7$ \\
+GPT-4.1 (cutoff June 2024) & competition and new, each pair once & $+14$ & $+3$ \\
+GPT-4.1 (cutoff June 2024) & competition and new, each benchmark once & $+21$ & $-4$ \\
+Opus 5.5, neutral system prompt & Epoch, each benchmark once & $+16$ & $+8$ \\
+Opus 5.5, default system prompt & Epoch, each benchmark once & $+14$ & $+10$ \\
+GPT-6.2 Sol, default prompt & Epoch, each benchmark once & $+10$ & $+7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics{F5_systems_questions.pdf}
+\caption{\textbf{Language models know which system is stronger far better than which question is harder, except on ikp.} Circles are for systems and diamonds for questions. This figure uses the squared correlation, not the measure of Figure~\ref{fig:known}.}
+\label{fig:sysq}
+\end{figure}
+
+\section{The quality of the prior in detail}
 \label{app:prior}
 
-
-
-
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{How well a language model estimates a subject's accuracy before any answers. The top rows use every named pair from the 24 public benchmarks that supply no calibration example, with the shrinkage fixed before this evaluation. The lower rows compare models on an earlier sample of 71 pairs. ``Answers'' is the number of the subject's own answers with the same mean squared error. $^*$Uses other subjects' answers on the same benchmark, which do not exist before the first answer.}
+\caption{The sets of public cases. The new set has a first run of 400 cases and a second run of 357 more. Figure~\ref{fig:order}a uses a different group of 357 cases, the first-run cases with systems released before March 2026.}
+\label{tab:sets}
+\small
+\begin{tabular}{lcccl}
+\toprule
+Set & Benchmarks & Cases & In development & Used in \\
+\midrule
+Development & all used & -- & yes & Table~\ref{tab:ablate} \\
+Competition, no calibration example & 24 & 277 & mostly & Figure~\ref{fig:worth}a \\
+Competition, with a calibration example & 8 & 480 & yes & -- \\
+Held-out & 15 & -- & no & Appendix~\ref{app:heldout} \\
+New, first run & 44 & 400 & no & Figures~\ref{fig:worth}b, \ref{fig:order}a, \ref{fig:pred}a \\
+New, both runs & 49 & 757 & no & Figures~\ref{fig:known}, \ref{fig:order}b \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{The error of the accuracy estimate before any answers. ``Answers'' is the number of the subject's own answers with the same error (Section~\ref{sec:prior}). The lower rows use an earlier sample of 71 cases on which all models gave a number. $^*$This row uses answers of other subjects, which do not exist before the first answer.}
 \label{tab:prior_full}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
-Estimate & Pairs & RMSE & Correlation & Answers \\
+Estimate & Cases & RMSE & Correlation & Answers \\
 \midrule
 Constant 0.5 & 277 & 0.197 & -- & 0 \\
 Mean accuracy of public benchmarks, this one left out & 277 & 0.199 & -- & 0 \\
@@ -218,41 +366,17 @@ Opus, benchmark named in the prompt & 71 & 0.136 & 0.78 & 8 \\
 \end{tabular}
 \end{table}
 
-
-\paragraph{Benchmark sets.} The simulations of Table~\ref{tab:ablate} draw from all public benchmarks we developed on. Three further sets of public benchmarks evaluate the prior. The main evaluation has 32 benchmarks with named subjects, eight of which supply a calibration example, leaving the 24 of Table~\ref{tab:prior}. Appendix~\ref{app:heldout} simulates the 15 held-out benchmarks, used in no development step, eight of them with mostly named subjects. Figure~\ref{fig:gap} and the second block of Table~\ref{tab:prior} use the 44 newer benchmarks, added to the public data after development, with identifiable systems. Their subjects are further from one half (guessing scores 0.247 there against 0.197 on the main set), and the prior's error is about half that of guessing there, against 85\% of it on the main set.
-
-The full evaluation takes every public pair with a named subject and at least 50 responses, one subject per name and benchmark: 765 pairs on 32 benchmarks, of which the eight calibration pairs are left out. Every estimate saw five sample items (the deployed predictor first asks with the first item a worker sees, and asks once more when eight items of the benchmark have been seen), and the shrinkage of 0.75 was fixed before this evaluation. Opus gave a number on 678 pairs. On the other 79, all from \texttt{alignment\_faking} and \texttt{harmbench}, the deployed predictor falls back to Sonnet and then Haiku. Table~\ref{tab:priordep} splits the result. The data-only priors in Table~\ref{tab:prior} are fitted on the public response tables with the target pair left out. The subject's level and the benchmark's level are additive on the logit scale, fitted by alternating ridge regression; a subject seen on no other public benchmark (127 of the 277 pairs) gets level zero. The lower rows of Table~\ref{tab:prior} come from an earlier sample of at most four pairs per benchmark, using the 71 on which all three models gave a number.
-
-\begin{table}[h]
-\centering
-\caption{The deployed prior on every named public pair, with 90\% intervals from a bootstrap over benchmarks.}
-\label{tab:priordep}
-\small
-\begin{tabular}{lcccc}
-\toprule
-Benchmarks & Pairs & RMSE & Correlation & Answers \\
-\midrule
-All benchmarks & 757 & 0.139 [0.121, 0.171] & 0.67 & 8 [4, 11] \\
-Benchmarks with a calibration example & 480 & 0.119 [0.111, 0.129] & 0.74 & 12 [9, 13] \\
-Benchmarks without one & 277 & 0.168 [0.128, 0.201] & 0.55 & 4 [0, 10] \\
-\quad of which never used in development & 32 & 0.177 [0.134, 0.215] & 0.71 & 4 [1, 8] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \section{Benchmarks never used in development}
 \label{app:heldout}
 
-The simulator of Section~\ref{sec:ablate} samples seven benchmarks per draw with up to two subjects each and keeps a benchmark only if enough subjects answered 70\% of its 120 sampled items. We repeated the paired comparison on the 15 held-out benchmarks, used in no development step, with item ratings off in both arms. Seven have mostly unnamed subjects, where the predictor leaves the prior out and the difference is zero by design. On the eight with mostly named subjects the prior changed the ALC by $-0.0011$ averaged over pairs (90\% interval $-0.009$ to $+0.007$ from a bootstrap over benchmarks). Table~\ref{tab:heldout} splits the change by budget. On every benchmark the change in ALC follows the change at budget 0: the prior helps where its starting estimate is closer than one half and hurts where it is further, and either way its effect is nearly gone by seven answers.
-
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{The subject prior on the eight held-out benchmarks with named subjects: change in Brier score at budgets 0, 1, 3 and 7 and in ALC, prior minus no prior, over the same 90 draws (negative is better).}
+\caption{The change in Brier score from the subject prior on the eight held-out benchmarks with named subjects, over 90 simulated draws, with item ratings off. Negative is better. The prior helps where its estimate is closer to the true accuracy than 0.5 is. On the seven held-out benchmarks with mostly unnamed subjects, the predictor does not use the prior.}
 \label{tab:heldout}
 \small
 \begin{tabular}{lrrrrrr}
 \toprule
-Benchmark & Pairs & $B_0$ & $B_1$ & $B_3$ & $B_7$ & ALC \\
+Benchmark & Cases & $B_0$ & $B_1$ & $B_3$ & $B_7$ & ALC \\
 \midrule
 \texttt{bertaqa} & 27 & $-0.059$ & $-0.041$ & $-0.023$ & $-0.009$ & $-0.021$ \\
 \texttt{evouna} & 54 & $-0.050$ & $-0.036$ & $-0.012$ & $-0.002$ & $-0.015$ \\
@@ -271,15 +395,13 @@ All eight & 384 & $-0.003$ & & & & $-0.001$ \\
 \section{Online runs}
 \label{app:runs}
 
-
-
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{Every online formative run. Section~\ref{sec:online} uses the five runs marked ``+ subject prior''. $B_0$ and $B_{31}$ are the mean Brier scores at budgets 0 and 31, averaged over a run's pairs, and excess is the ALC above each pair's budget-31 level. The runs drew different subjects, so the rows are not a paired comparison.}
+\caption{Every online formative run. Section~\ref{sec:online} pools the five runs with the subject prior and without item ratings, with a bootstrap over the seven hidden benchmarks. $B_0$ and $B_{31}$ are the mean Brier scores at budgets 0 and 31. Excess is the ALC above the level at budget 31. The runs drew different subjects, so the rows are not a paired comparison.}
 \small
 \begin{tabular}{llccccc}
 \toprule
-Submission & Version & Pairs & $B_0$ & Raw ALC & $B_{31}$ & Excess \\
+Submission & Version & Cases & $B_0$ & Raw ALC & $B_{31}$ & Excess \\
 \midrule
 1016627 & v6 & 9 & 0.250 & 0.158 & 0.116 & 0.042 \\
 1016628 & v6 & 9 & 0.250 & 0.170 & 0.143 & 0.027 \\
@@ -289,39 +411,30 @@ Submission & Version & Pairs & $B_0$ & Raw ALC & $B_{31}$ & Excess \\
 1017545 & + subject prior (v23) & 8 & 0.214 & 0.195 & 0.183 & 0.011 \\
 1017562 & + subject prior (v25) & 8 & 0.195 & 0.179 & 0.169 & 0.010 \\
 1017629 & + subject prior (v27) & 9 & 0.203 & 0.184 & 0.167 & 0.017 \\
-1017607 & final & 8 & 0.207 & 0.181 & 0.175 & 0.006 \\
-1017628 & final & 9 & 0.156 & 0.130 & 0.126 & 0.004 \\
-1017682 & final (selected) & 9 & 0.199 & 0.164 & 0.149 & 0.014 \\
+1017607 & final, with item ratings & 8 & 0.207 & 0.181 & 0.175 & 0.006 \\
+1017628 & final, with item ratings & 9 & 0.156 & 0.130 & 0.126 & 0.004 \\
+1017682 & final, with item ratings (selected) & 9 & 0.199 & 0.164 & 0.149 & 0.014 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Variants that did not improve the submission}
-\label{app:neg}
+\section{The other parts of the predictor}
+\label{app:predictor}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{Variants tried and dropped. Differences in pair-averaged Brier ALC against the predictor of the same stage (negative is better). Item ratings help only where a benchmark's labels move with ability. On some safety benchmarks a label of 1 means that an attack succeeded, which reverses the rating's direction, and in our tests nothing in a benchmark's description told the two kinds apart.}
-\label{tab:neg}
-\footnotesize
-\begin{tabular}{ll}
+\caption{The parts of the predictor besides the subject prior. All predictions are clipped to $[0.01, 0.99]$. The code is \texttt{submission/model.py} in the release.}
+\label{tab:parts}
+\small
+\begin{tabular}{p{0.24\linewidth}p{0.68\linewidth}}
 \toprule
-Variant & Result \\
+Part & What it does \\
 \midrule
-Opus and GPT prior averaged (simulation) & $-0.0011 \pm 0.0003$ \\
-\quad same, online (4 runs) & $B_0$ excess 0.048--0.085 vs 0.031--0.049 \\
-Text-learned difficulty (n-grams, embeddings, LoRA) & correlation $\le 0.08$ \\
-Prior ensembles (Opus twice, Opus with Sonnet) & RMSE 0.139--0.142 vs 0.141 \\
-Gemini added to the Opus and GPT prior & RMSE 0.137 vs 0.138 \\
-\midrule
-\multicolumn{2}{l}{\emph{Later predictor, four validation benchmarks of our development split}} \\
-Fine-tuned 4B difficulty model instead of Opus ratings & $-0.0012$ (one refusal benchmark) \\
-\quad same, three benchmarks it never saw & $+0.0032$ \\
-Two rating slopes, chosen per benchmark from the labels & $-0.0003$ \\
-Ratings off where a language model judges label 1 an attack & $-0.0021$ validation, $+0.0021$ training \\
-One 4B network reading all revealed answers (126,556 sequences) & $+0.0085$ (500 draws) \\
-No absolute rating before the first answer & $-0.0007$ validation, $+0.0006$ training \\
-Ratings used only when the revealed labels agree with their direction & $-0.0000$ \\
+Item ratings & The language model rates each question from 0 to 100 for a typical system. Before the first answer, and without the subject prior, the prediction is $0.5 + 0.25\,(r/100 - 0.5)$ for the rating $r$ clipped to 2--98. Later, a ridge slope on the standardised logit rating shifts the prediction. \\
+Other subjects & The rate of the subject is pooled with the rate of the other subjects on the benchmark, with eight pseudo-counts. The subject prior shifts that rate by half of the logit difference that the language model sees between the subjects. Used when other subjects have at least ten answers. \\
+Similar questions & Each question adds a shrunk mean of the residuals of its 30 most similar revealed questions, by character 3- to 5-gram cosine. \\
+Identical questions & When other subjects answered the same question, one Newton step of a Rasch model shifts its logit. \\
+Acquisition & Reveal each streamed question that no other subject has revealed, and reveal all once the stream left is no longer than the budget left. It never uses the outcomes. \\
 \bottomrule
 \end{tabular}
 \end{table}

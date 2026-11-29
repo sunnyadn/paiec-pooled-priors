@@ -15,7 +15,7 @@
 \renewcommand{\@noticestring}{Technical report, Predictive AI Evaluation Competition (PAIEC) 2026.}
 \makeatother
 
-\title{How Much of a Benchmark Do Language Models Already Know?}
+\title{How Much Do Language Models Already Know About AI Systems on a Benchmark?}
 
 \author{%
   Siwei Shan\thanks{Equal contribution.}\\
@@ -34,13 +34,13 @@
 \maketitle
 
 \begin{abstract}
-We predict if an AI system will answer each question of a benchmark correctly, starting before it answers any question. A language model already knows how strong many named systems are. We give Claude the name of a system and a few sample questions, and Claude estimates the accuracy of the system. The graded answers of the system then update this estimate. On seven public benchmarks, the estimates explain 50 to 89\% of the variance in accuracy between systems, after we remove measurement noise and with no results of these benchmarks in the prompt. This share shows the builders of a benchmark how much of its ranking of systems was predictable before any system ran on it. Before the first answer, the estimate is as accurate as four to eight graded answers. In the Predictive AI Evaluation Competition at NeurIPS 2026, it decreased the error before the first answer on six of seven hidden benchmarks. We release a script that measures this share for other benchmarks with at least 25 measured systems.
+We predict if an AI system will answer each question of a benchmark correctly, before it answers any question. Claude reads the name of the system, a few public facts and a few sample questions, and estimates its accuracy. On seven public benchmarks, the estimates explain 50 to 89\% of the true differences in accuracy between systems. The prompt contains no results of these benchmarks, but the benchmarks and the systems are all older than the training cutoff of Claude. On newer benchmarks, the estimates add little over the release date. So the builders of a benchmark can see how much of its ranking a language model can already guess. Before the first answer, the estimate is about as accurate as four to eight graded answers. In trial runs of the Predictive AI Evaluation Competition at NeurIPS 2026, it made the error on hidden benchmarks a fifth lower than a 50\% guess. We release a script that computes this share.
 \end{abstract}
 
 \begin{figure}[h]
 \centering
 \includegraphics{F1_known_share.pdf}
-\caption{\textbf{Before any results, Claude's estimates explain 50 to 89\% of the reliable differences between systems on a benchmark.} Each row is a benchmark with at least 25 systems. The line is the 90\% interval.}
+\caption{\textbf{With no results of these benchmarks in the prompt, Claude's estimates explain 50 to 89\% of the true differences between systems.} Each row is a benchmark with at least 25 systems. The systems and the benchmarks are all older than the training cutoff of Claude. The line is the 90\% interval.}
 \label{fig:known}
 \end{figure}
 
@@ -60,7 +60,7 @@ We call a system under a given configuration a subject, and one subject on one b
 \item \textbf{The finding} (Section~\ref{sec:prior}). Language models know how strong a named AI system is. They order 77 to 80\% of the pairs of systems on a benchmark correctly. An order by release date, newest first, gets 64\%.
 \item \textbf{Where it comes from.} For Claude, with the same sample questions in the prompt, the name of the system carries almost all of this knowledge. On the public score table of Epoch AI, systems released after the training cutoff are ordered less well, but still better than by release date. A regression on name features, without a language model, loses about as much, so newer systems are also harder to order.
 \item \textbf{The effect} (Sections~\ref{sec:ablate} and~\ref{sec:online}). A predictor that starts from the estimate gains most before the first answer, in simulation and in the competition.
-\item \textbf{A reusable kit.} We release the predictor, a simulator of the competition, the cached language-model outputs and a script that measures how much of a benchmark a language model knows. We also release 1,514 accuracy forecasts, 757 on competition benchmarks and 757 on new benchmarks, on which other methods can be scored.
+\item \textbf{A reusable kit.} We release the predictor, a simulator of the competition, the cached Claude outputs and a script that measures how much of a benchmark a language model knows. We also release 1,514 accuracy forecasts, 757 on competition benchmarks and 757 on new benchmarks, on which other methods can be scored.
 \end{itemize}
 
 \paragraph{Related work.} The Bayesian Linguistic Evaluator of the organisers asks a language model about each response separately. We ask for each case, not for each response, and the graded answers then update a Beta prior. Park et al.\ ask language models to forecast benchmark scores from task descriptions \cite{park2025}. Zeng and Papailiopoulos complete the missing scores of a model from its other scores, and a language model does better there with real names than with anonymised names \cite{zeng2026}.
@@ -146,6 +146,8 @@ On seven benchmarks with at least 25 systems, the share is 50 to 89\% (Figure~\r
 
 \paragraph{The knowledge comes from the name.} With only the name of the system, Claude orders 81.7\% of the pairs correctly, against 82.0\% with the full description (Figure~\ref{fig:order}b). The difference is under half a point (90\% interval $-0.6$ to $+1.1$). Without the name, provider and release date, the estimate is almost as poor as a constant (Table~\ref{tab:prior_full}). This test uses the 666 cases of both runs with an exact release date before March 2026, and every variant sees the same five sample questions.
 
+\paragraph{Naming the benchmark changes little.} The deployed prompt never names the benchmark, but its sample questions may reveal it. When we name the benchmark, the error barely changes (Table~\ref{tab:prior_full}). This test cannot tell whether Claude recalls results of the benchmark. On benchmarks released after its training cutoff, Opus orders systems only slightly better than the release date (Section~\ref{sec:limits}).
+
 \paragraph{Claude does more than read the name.} We fitted a regression on features of each system. They are the parameter count, tier words such as mini or pro and the version from the name, and the provider and release date. Unlike Claude, this regression learns from the scores of other systems. It orders 74.4\% of the pairs correctly. Claude with only the name orders 7 points more (90\% interval 6 to 13).
 
 \paragraph{Part of the knowledge comes from training data.} To test this, we used an older model, GPT-4.1, whose training cutoff is June 2024. Many systems in our data came later. On the competition and new benchmarks, it orders 21 points more pairs correctly than the release date before its cutoff, and 4 points fewer after it. Here each benchmark counts once (Table~\ref{tab:cutoff}).
@@ -202,7 +204,7 @@ Both (submitted) & \textbf{0.1924} & 0.216 & $-0.0088 \pm 0.0010$ & 83\% of draw
 \section{Live results}
 \label{sec:online}
 
-During the competition, a formative run scored a submission on eight or nine cases from seven hidden benchmarks and gave feedback. Before the first answer, a predictor without either language-model part predicts one half for every question, with a Brier score of 0.250.
+During the competition, a formative run (a trial run) scored a submission on eight or nine cases from seven hidden benchmarks and gave feedback. Before the first answer, a predictor without either language-model part predicts one half for every question, with a Brier score of 0.250.
 
 Five runs used the prior without item ratings. Pooled over these runs, the Brier score before the first answer was 0.199 on 39 distinct cases (90\% interval 0.166 to 0.227). The prior lowered the error on 33 of these 39 cases (Figure~\ref{fig:pred}b), and, averaged per benchmark, on six of the seven benchmarks. Appendix~\ref{app:runs} lists every run.
 
@@ -212,6 +214,7 @@ Five runs used the prior without item ratings. Pooled over these runs, the Brier
 \begin{enumerate}
 \item \textbf{Unknown systems.} The prior needs a system that the language model knows, and the predictor does not use it for unnamed systems. On 15 held-out benchmarks that we never used in development, 8 of them with named subjects, the prior made no measurable difference (ALC change $-0.0011$, 90\% interval $-0.009$ to $+0.007$, Appendix~\ref{app:heldout}).
 \item \textbf{Systems after the cutoff.} On Epoch's table, Opus orders the after-cutoff systems only 3 points better than the regression on name features, and the 90\% interval reaches zero. Its gain over the release date comes from ranking the Anthropic and OpenAI systems against those of other developers. Among the Anthropic and OpenAI systems alone, and among the other systems alone, it is no better than the release date.
+\item \textbf{Benchmarks released after the cutoff.} On eight benchmarks of Epoch's table released after the training cutoff of Opus, its estimates still explain 49\% of the variance between systems (squared correlation). But the release date alone explains 35\%, and Opus orders only 2 points more pairs correctly than the release date (90\% interval $-1$ to $+6$). We made this check after the main analysis.
 \item \textbf{Other models after the cutoff.} GPT-4o and GPT-4.1 did not clearly beat the release date after their cutoffs (Appendix~\ref{app:more}). For Opus on Epoch's table, we used a short neutral system prompt. GPT-6.2 Sol ran with its default system prompt, and Gemini was not tested there.
 \item \textbf{Analyses after a first look.} We chose these after we saw first results. They are the share known in advance (only the offset removed) and its threshold of 25 systems, the split by developer, the neutral rerun before the cutoff, the comparisons of Opus with the regression on name features on Epoch's table, and the comparison of the name with the full description. Because of this, we do not rank benchmarks by the share.
 \item \textbf{Weighting.} The ordering numbers of Figure~\ref{fig:order} count each pair of systems once. If each benchmark counts once instead, the three models order 71 to 76\% of the pairs correctly, and the release date 63\%.
@@ -244,7 +247,7 @@ Appendix~\ref{sec:repro} gives the code, the reproduction steps and the disclosu
 \section{Reproducibility and disclosures}
 \label{sec:repro}
 
-The code, the simulator, the cached language-model outputs and the simulation logs are at \url{https://github.com/sunnyadn/paiec-pooled-priors}. The command \texttt{python reproduce.py} prints the simulation tables from the logs. The command \texttt{reproduce.py --rerun} reruns the other simulations from stored draw identifiers, without an API key.
+The code, the simulator, the cached Claude outputs and the simulation logs are at \url{https://github.com/sunnyadn/paiec-pooled-priors}. They cover Figures~\ref{fig:known} and~\ref{fig:worth} and Tables~\ref{tab:ablate}, \ref{tab:prior_full} and~\ref{tab:heldout}. Figure~\ref{fig:pred} also needs the gated data and the private logs of the competition. The outputs of GPT and Gemini and the analyses behind Figures~\ref{fig:order}, \ref{fig:cutoff} and~\ref{fig:sysq} and Tables~\ref{tab:factors} and~\ref{tab:cutoff} are not released. The command \texttt{python reproduce.py} prints the simulation tables from the logs. The command \texttt{reproduce.py -{}-rerun} reruns the other simulations from stored draw identifiers, without an API key.
 
 With access to the gated measurement-db, the documented scripts rebuild the question files. After that, \texttt{reproduce.py} and \texttt{src/score\_forecasts.py} recompute Figure~\ref{fig:worth} and Table~\ref{tab:prior_full}, and \texttt{src/sim\_extra.py} reruns the simulations on the 44 new benchmarks.
 

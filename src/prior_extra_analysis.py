@@ -1,5 +1,5 @@
 """New-benchmark check, step 3: prior vs constant 0.5 vs data-only predictor on the same pairs; answers-equivalent as in
-Table 1; pair-pooled and benchmark-weighted; bootstrap over benchmarks (main) and over models (robustness); then pooled with
+Figure 3; pair-pooled and benchmark-weighted; bootstrap over benchmarks (main) and over models (robustness); then pooled with
 the 277 main pairs. Failed or unparsed estimates fall back to 0.5; untried pairs are left out and counted."""
 import json, numpy as np
 E = {f"{e['bench']}|{e['subject_id']}": e for e in json.load(open('data/llm/extra/eligible.json'))}

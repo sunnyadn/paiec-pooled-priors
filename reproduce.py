@@ -1,4 +1,5 @@
-"""Recompute every table in the technical report from cached model outputs, without an API key.
+"""Recompute the simulation tables of the technical report (Tables 1 and 7) from cached model outputs, without an API key;
+Table 6 also needs measurement-db and Table 8 the private competition logs.
 usage: python reproduce.py [--rerun]   (--rerun reruns every simulation first, into data/rerun/; see README)"""
 import ast, glob, json, os, re, shutil, subprocess, sys
 import numpy as np

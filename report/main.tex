@@ -1,6 +1,7 @@
 \documentclass{article}
 \PassOptionsToPackage{numbers,sort&compress}{natbib}
-\usepackage[preprint]{neurips_2026}
+\usepackage[final,sglblindworkshop]{neurips_2026}
+\workshoptitle{Predictive AI Evaluation Competition (PAIEC)}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{hyperref}
@@ -11,9 +12,6 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{float}
-\makeatletter
-\renewcommand{\@noticestring}{Technical report, Predictive AI Evaluation Competition (PAIEC) 2026.}
-\makeatother
 
 \title{How Much Do Language Models Already Know About AI Systems on a Benchmark?}
 
@@ -34,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-We predict if an AI system will answer each question of a benchmark correctly, before it answers any question. Claude reads the name of the system, a few public facts and a few sample questions, and estimates its accuracy. On seven public benchmarks, the estimates explain 50 to 89\% of the true differences in accuracy between systems. The prompt contains no results of these benchmarks, but the benchmarks and the systems are all older than the training cutoff of Claude. On newer benchmarks, the estimates add little over the release date. So the builders of a benchmark can see how much of its ranking a language model can already guess. Before the first answer, the estimate is about as accurate as four to eight graded answers. In trial runs of the Predictive AI Evaluation Competition at NeurIPS 2026, it made the error on hidden benchmarks a fifth lower than a 50\% guess. We release a script that computes this share.
+We predict if an AI system will answer each question of a benchmark correctly, starting before it answers any question. Claude Opus 5.5 reads the name of the system, a few public facts and a few sample questions, and estimates its accuracy. On the seven public benchmarks with at least 25 systems, the estimates explain 50 to 89\% of the true differences in accuracy between systems. This share shows the builders of a benchmark how much of the differences between known systems a language model can already guess. The prompt has no results of these benchmarks, but the benchmarks and the systems all predate the training cutoff of Claude. On eight benchmarks released after the cutoff, a simpler prompt adds little over the release date. Before the first graded answer, the estimate is about as accurate as four to eight graded answers. In trial runs of the Predictive AI Evaluation Competition at NeurIPS 2026, it made the Brier score on hidden benchmarks before the first answer a fifth lower than a 50\% guess. We release a script that computes this share for other benchmarks.
 \end{abstract}
 
 \begin{figure}[h]
@@ -133,7 +131,7 @@ K = 1 - \frac{\operatorname{Var}(e)}{r\,\operatorname{Var}(a)}.
 \end{equation}
 The factor $r$ removes the noise from the finite number of questions. Because the mean error is removed, $K$ scores the order and spacing of the systems, not their level.
 
-On seven benchmarks with at least 25 systems, the share is 50 to 89\% (Figure~\ref{fig:known}). All these systems were released before the training cutoff of Claude. The script \texttt{tools/known\_share.py} in the release computes the share for other benchmarks.
+On seven benchmarks with at least 25 systems, the share is 50 to 89\% (Figure~\ref{fig:known}). All these systems and all seven benchmarks (released from October 2021 to April 2026) are older than the training cutoff of Claude Opus 5.5 (June 2026). The script \texttt{tools/known\_share.py} in the release computes the share for other benchmarks.
 
 \paragraph{Other language models also know the system.} We gave the same prompt with eight sample questions to GPT-6.2 Sol, Gemini~4 Carbon and Claude Opus~5.5. We used 357 of the 400 first-run cases, those with systems released before the cutoff of all three models. These cases give 4,181 pairs of systems. Each model orders 77 to 80\% of them correctly, against 64\% for the order by release date (Figure~\ref{fig:order}a).
 
@@ -146,7 +144,7 @@ On seven benchmarks with at least 25 systems, the share is 50 to 89\% (Figure~\r
 
 \paragraph{The knowledge comes from the name.} With only the name of the system, Claude orders 81.7\% of the pairs correctly, against 82.0\% with the full description (Figure~\ref{fig:order}b). The difference is under half a point (90\% interval $-0.6$ to $+1.1$). Without the name, provider and release date, the estimate is almost as poor as a constant (Table~\ref{tab:prior_full}). This test uses the 666 cases of both runs with an exact release date before March 2026, and every variant sees the same five sample questions.
 
-\paragraph{Naming the benchmark changes little.} The deployed prompt never names the benchmark, but its sample questions may reveal it. When we name the benchmark, the error barely changes (Table~\ref{tab:prior_full}). This test cannot tell whether Claude recalls results of the benchmark. On benchmarks released after its training cutoff, Opus orders systems only slightly better than the release date (Section~\ref{sec:limits}).
+\paragraph{Naming the benchmark changes little.} The deployed prompt never names the benchmark, but its sample questions may reveal it. When we name the benchmark, the error barely changes (Table~\ref{tab:prior_full}). This test cannot tell whether Claude recalls results of the benchmark. On benchmarks released after its training cutoff, Opus, with a prompt that names the benchmark, does not clearly order systems better than the release date (Section~\ref{sec:limits}).
 
 \paragraph{Claude does more than read the name.} We fitted a regression on features of each system. They are the parameter count, tier words such as mini or pro and the version from the name, and the provider and release date. Unlike Claude, this regression learns from the scores of other systems. It orders 74.4\% of the pairs correctly. Claude with only the name orders 7 points more (90\% interval 6 to 13).
 
@@ -247,7 +245,7 @@ Appendix~\ref{sec:repro} gives the code, the reproduction steps and the disclosu
 \section{Reproducibility and disclosures}
 \label{sec:repro}
 
-The code, the simulator, the cached Claude outputs and the simulation logs are at \url{https://github.com/sunnyadn/paiec-pooled-priors}. They cover Figures~\ref{fig:known} and~\ref{fig:worth} and Tables~\ref{tab:ablate}, \ref{tab:prior_full} and~\ref{tab:heldout}. Figure~\ref{fig:pred} also needs the gated data and the private logs of the competition. The outputs of GPT and Gemini and the analyses behind Figures~\ref{fig:order}, \ref{fig:cutoff} and~\ref{fig:sysq} and Tables~\ref{tab:factors} and~\ref{tab:cutoff} are not released. The command \texttt{python reproduce.py} prints the simulation tables from the logs. The command \texttt{reproduce.py -{}-rerun} reruns the other simulations from stored draw identifiers, without an API key.
+The code, the simulator, the cached Claude outputs and the simulation logs are at \url{https://github.com/sunnyadn/paiec-pooled-priors}. They cover Figure~\ref{fig:worth} and Tables~\ref{tab:ablate}, \ref{tab:prior_full} and~\ref{tab:heldout}, and they hold the estimates behind Figure~\ref{fig:known}. The script \texttt{tools/known\_share.py} computes its shares, but its input files of true accuracies need measurement-db and are not built by a released script. Figure~\ref{fig:pred} also needs the gated data and the private logs of the competition. The outputs of GPT and Gemini behind Figures~\ref{fig:order} and~\ref{fig:cutoff} and the analyses behind Figures~\ref{fig:order}, \ref{fig:cutoff} and~\ref{fig:sysq} and Tables~\ref{tab:factors} and~\ref{tab:cutoff} are not released. The command \texttt{python reproduce.py} prints the simulation tables from the logs. The command \texttt{reproduce.py -{}-rerun} reruns the other simulations from stored draw identifiers, without a model API key but with access to measurement-db.
 
 With access to the gated measurement-db, the documented scripts rebuild the question files. After that, \texttt{reproduce.py} and \texttt{src/score\_forecasts.py} recompute Figure~\ref{fig:worth} and Table~\ref{tab:prior_full}, and \texttt{src/sim\_extra.py} reruns the simulations on the 44 new benchmarks.
 

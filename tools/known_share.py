@@ -1,5 +1,7 @@
-"""Share of a benchmark's reliable differences between systems that the deployed subject prior anticipates before
-the benchmark is run (Section 4 and Figure 1 of the report). Usage and input formats: tools/README_known_share.md."""
+"""Share of a benchmark's reliable differences between systems that the estimates of the deployed subject prior explain
+(Section 4 and Figure 1 of the report). The prompt holds no results of the benchmark unless it is one of the eight
+calibration benchmarks (data/llm/unseen_manifest/calibration_benches.json). Usage and input formats:
+tools/README_known_share.md."""
 import argparse, json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
@@ -12,7 +14,7 @@ META = ("provider", "release_date")
 
 def estimate(texts, row, ask):
     subject = {"normalized_name": row["name"], **{k: row.get(k, "") for k in META}}
-    user = prior_user(M._subject_desc(subject), texts[:5])
+    user = prior_user(M._subject_desc(subject), texts[:M.PRIOR_FULL_TXT])   # up to eight sample items, as for Figure 1
     for m in M.PRIOR_MODELS:   # Opus, then Sonnet and Haiku if Opus gives no number, as when deployed
         try:
             p = ask(user, m)
@@ -39,11 +41,13 @@ def reliability(S, resp, rng):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__)
-    a.add_argument("--items", required=True); a.add_argument("--systems", required=True); a.add_argument("--responses")
+    a.add_argument("--items", help="JSON list of sample question texts (needed unless --estimates is given)"); a.add_argument("--systems", required=True); a.add_argument("--responses")
     a.add_argument("--backend", choices=["cli", "api"], default="cli"); a.add_argument("--estimates"); a.add_argument("--out")
     a.add_argument("--workers", type=int, default=4, help="parallel language-model calls")
     o = a.parse_args()
-    texts = json.load(open(o.items)); S = pd.read_csv(o.systems)
+    if not o.estimates and not o.items:
+        a.error("--items is required unless --estimates is given")
+    texts = json.load(open(o.items)) if o.items else []; S = pd.read_csv(o.systems)
     resp = pd.read_csv(o.responses) if o.responses else None   # read before any paid call
     for k in META:
         if k in S: S[k] = S[k].fillna("").astype(str)
@@ -54,7 +58,11 @@ def main():
         with ThreadPoolExecutor(o.workers) as ex:
             S["estimate"], S["answered_by"] = zip(*ex.map(lambda r: estimate(texts, r, ask), S.to_dict("records")))
     if o.out: S[["name", "estimate", "answered_by", "accuracy"]].to_csv(o.out, index=False)
-    S = S.dropna(subset=["estimate"]).reset_index(drop=True); S["estimate"] = S.estimate.astype(float)
+    n0 = len(S); S = S.dropna(subset=["estimate"]).reset_index(drop=True); S["estimate"] = S.estimate.astype(float)
+    if len(S) < n0:
+        print(f"warning: {n0 - len(S)} of {n0} systems have no estimate and are left out", file=sys.stderr)
+    if len(S) < 2 or np.var(S.accuracy.values) == 0:
+        sys.exit("error: need at least two systems with different accuracies")
     rng = np.random.default_rng(0)
     rel, how = reliability(S, resp, rng)
     y, e = S.accuracy.values, S.estimate.values
@@ -63,7 +71,7 @@ def main():
     lo = hi = np.nan
     if len(S) >= 5:
         lo, hi = np.nanpercentile([K(rng.integers(0, len(S), len(S))) for _ in range(2000)], [5, 95])
-    print(f"share known with no results of the benchmark in the prompt: {100 * K(np.arange(len(S))):.0f}% (90% interval {100 * lo:.0f} to {100 * hi:.0f})")
+    print(f"share of the reliable differences between systems explained by the estimates: {100 * K(np.arange(len(S))):.0f}% (90% interval {100 * lo:.0f} to {100 * hi:.0f})")
     I, J = np.triu_indices(len(S), 1); keep = y[I] != y[J]; I, J = I[keep], J[keep]; dy = y[I] - y[J]
     agree = lambda d: np.mean(np.where(d * dy > 0, 1.0, np.where(d == 0, 0.5, 0.0)))
     if len(I):

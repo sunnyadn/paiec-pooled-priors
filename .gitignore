@@ -19,3 +19,11 @@ data/llm/extra/eligible.json
 data/llm/extra/sim/items*
 data/llm/extra/sim/pairs*
 data/llm/extra/sim/out_*.json
+data/long_dedup_mac.parquet
+data/llm/extra/data_pred.json
+*.requests
+*.partial
+*.err
+data/long_dedup*.parquet
+emb/
+report/*.png

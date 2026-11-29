@@ -63,7 +63,7 @@ def main():
     lo = hi = np.nan
     if len(S) >= 5:
         lo, hi = np.nanpercentile([K(rng.integers(0, len(S), len(S))) for _ in range(2000)], [5, 95])
-    print(f"share known before the benchmark is run: {100 * K(np.arange(len(S))):.0f}% (90% interval {100 * lo:.0f} to {100 * hi:.0f})")
+    print(f"share known with no results of the benchmark in the prompt: {100 * K(np.arange(len(S))):.0f}% (90% interval {100 * lo:.0f} to {100 * hi:.0f})")
     I, J = np.triu_indices(len(S), 1); keep = y[I] != y[J]; I, J = I[keep], J[keep]; dy = y[I] - y[J]
     agree = lambda d: np.mean(np.where(d * dy > 0, 1.0, np.where(d == 0, 0.5, 0.0)))
     if len(I):

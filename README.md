@@ -43,7 +43,7 @@ The scripts `src/prior_eval_unseen.py`, `src/prior_unseen_analysis.py`, `src/pri
 
 ## How much of a benchmark a language model knows in advance
 
-`tools/known_share.py` measures, for any benchmark with measured systems, the share of its reliable differences between systems that the subject prior anticipates before the benchmark is run. Usage and input formats are in `tools/README_known_share.md`.
+`tools/known_share.py` measures, for any benchmark with measured systems, the share of its reliable differences between systems that the subject prior anticipates with no results of the benchmark in the prompt. Usage and input formats are in `tools/README_known_share.md`.
 
 ## The submission
 

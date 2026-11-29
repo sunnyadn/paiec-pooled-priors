@@ -89,7 +89,7 @@ The predictor sees the revealed answers of every case in a run, each marked corr
 \item The target. Up to eight sample questions of the benchmark (five for the estimates of Figures~\ref{fig:known}, \ref{fig:worth} and~\ref{fig:order}b), and the name, provider, release date, harness and reasoning effort of the subject.
 \item The scale. Eight calibration examples, each with questions of a public benchmark, a system and its measured accuracy.
 \end{itemize}
-Eight competition benchmarks supply one calibration example each. Only for these eight benchmarks does the prompt contain a result of the target benchmark.
+Eight competition benchmarks supply one calibration example each. Only for these eight benchmarks does the prompt contain a result of the target benchmark. The exact prompt is \texttt{PRIOR\_PROMPT} in \texttt{submission/model.py} of the release.
 
 \paragraph{The update.} The prediction is a weighted average of the estimate and the graded answers, where the estimate counts as four answers. We first shrink the estimate $q_s$ toward one half, $m_s = 0.5 + 0.75\,(q_s - 0.5)$. After the subject has revealed the set $R_s$ of questions, with outcomes $y_{sj}$ equal to 1 if correct and 0 if wrong, the prediction is
 \begin{equation}

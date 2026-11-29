@@ -14,7 +14,7 @@ META = ("provider", "release_date")
 
 def estimate(texts, row, ask):
     subject = {"normalized_name": row["name"], **{k: row.get(k, "") for k in META}}
-    user = prior_user(M._subject_desc(subject), texts[:M.PRIOR_FULL_TXT])   # up to eight sample items, as for Figure 1
+    user = prior_user(M._subject_desc(subject), texts[:5])   # five sample items, as in the runs behind Figure 1 (src/prior_eval_extra.py)
     for m in M.PRIOR_MODELS:   # Opus, then Sonnet and Haiku if Opus gives no number, as when deployed
         try:
             p = ask(user, m)
@@ -61,24 +61,31 @@ def main():
     n0 = len(S); S = S.dropna(subset=["estimate"]).reset_index(drop=True); S["estimate"] = S.estimate.astype(float)
     if len(S) < n0:
         print(f"warning: {n0 - len(S)} of {n0} systems have no estimate and are left out", file=sys.stderr)
-    if len(S) < 2 or np.var(S.accuracy.values) == 0:
+    if len(S) < 2 or S.accuracy.nunique() < 2:
         sys.exit("error: need at least two systems with different accuracies")
+    if not (S.accuracy.between(0, 1).all() and S.estimate.between(0, 1).all()):
+        sys.exit("error: accuracies and estimates must be fractions between 0 and 1")
     rng = np.random.default_rng(0)
     rel, how = reliability(S, resp, rng)
+    if not np.isfinite(rel) or rel <= 0:
+        sys.exit(f"error: reliability {rel} is not a positive number ({how}); check --responses or n_items")
     y, e = S.accuracy.values, S.estimate.values
     K = lambda i: 1 - np.var((e[i] - y[i]) - (e[i] - y[i]).mean()) / (rel * np.var(y[i]))
     print(f"systems {len(S)}, reliability {rel:.3f} ({how})")
     lo = hi = np.nan
     if len(S) >= 5:
         lo, hi = np.nanpercentile([K(rng.integers(0, len(S), len(S))) for _ in range(2000)], [5, 95])
-    print(f"share of the reliable differences between systems explained by the estimates: {100 * K(np.arange(len(S))):.0f}% (90% interval {100 * lo:.0f} to {100 * hi:.0f})")
+    ci = f"90% interval {100 * lo:.0f} to {100 * hi:.0f}" if np.isfinite(lo) else "no interval with fewer than 5 systems"
+    print(f"share of the reliable differences between systems explained by the estimates: {100 * K(np.arange(len(S))):.0f}% ({ci})")
     I, J = np.triu_indices(len(S), 1); keep = y[I] != y[J]; I, J = I[keep], J[keep]; dy = y[I] - y[J]
     agree = lambda d: np.mean(np.where(d * dy > 0, 1.0, np.where(d == 0, 0.5, 0.0)))
     if len(I):
         line = f"pairs of systems ordered correctly: {100 * agree(e[I] - e[J]):.0f}%"
         if "release_date" in S and (S.release_date.str.len() >= 7).all():
-            t = pd.to_datetime(S.release_date.str[:10], errors="coerce").values
-            line += f" (ordering by release date: {100 * agree((t[I] - t[J]).astype(float)):.0f}%)"
+            t = pd.to_datetime(S.release_date.str[:10], format="mixed", errors="coerce")
+            if t.notna().all():
+                t = t.values
+                line += f" (ordering by release date: {100 * agree((t[I] - t[J]).astype(float)):.0f}%)"
         print(line)
     if len(S) < 25:
         print("warning: fewer than 25 systems; per-benchmark shares were unstable below this size in the report", file=sys.stderr)

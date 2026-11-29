@@ -1,5 +1,5 @@
 """The language-model accuracy forecasts as one table, without item text or true accuracies: every named (benchmark, subject) pair
-of the competition benchmarks (Table 6) and of the new benchmarks (Figure 3b), with the subject's name, provider, release date and the raw estimate.
+(except the eight calibration pairs of the prompt) of the competition benchmarks (Table 6) and of the new benchmarks (Figure 3b), with the subject's name, provider, release date and the raw estimate.
 usage: make_forecasts_csv.py  ->  data/forecasts/forecasts.csv (needs the gated build files only to read pair keys and metadata)"""
 import csv, json, os
 OUT = os.environ.get('OUT', 'data/forecasts'); os.makedirs(OUT, exist_ok=True)

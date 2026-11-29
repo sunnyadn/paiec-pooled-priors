@@ -1,6 +1,6 @@
 # Language-model forecasts of benchmark accuracy
 
-`forecasts.csv` holds one row per named (benchmark, subject) pair from measurement-db. Each row has the estimate that Claude gave, with the deployed prompt, of the share of the benchmark's items the subject answers correctly. The prompt saw the subject's name, provider, release date, harness and reasoning effort, plus up to eight sample items.
+`forecasts.csv` holds one row per named (benchmark, subject) pair from measurement-db. Each row has the estimate that Claude gave, with the deployed prompt, of the share of the benchmark's items the subject answers correctly. The prompt saw the subject's name, provider, release date, harness and reasoning effort, plus five sample items.
 
 - `set = main`: 757 cases from the 32 competition benchmarks (Figure 3a and Table 6 of the report). The eight pairs that are calibration examples in the prompt are left out. The other 480 rows on those eight benchmarks are kept and marked `benchmark_has_calibration_example = True`. The scorer uses only the 277 rows marked `False`.
 - `set = new`: 400 cases from 44 new benchmarks that no part of our development touched (Figure 3b). The run order was fixed in advance.

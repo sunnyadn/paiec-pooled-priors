@@ -1,4 +1,4 @@
-"""Tables of the 44 further benchmarks (the new benchmarks of Figures 1, 3b and 6a) -> data/mdb_extra, at the revision pinned in dl.py.
+"""Tables of the 49 new benchmarks (44 of them in Figures 3b and 6a, 7 in Figure 1) -> data/mdb_extra, at the revision pinned in dl.py.
 Only the benchmarks listed under "keep" in data/llm/extra/semantics.json are needed. Gated: request access on Hugging Face first."""
 import json, re
 from huggingface_hub import HfApi, hf_hub_download

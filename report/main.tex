@@ -18,6 +18,7 @@
 \author{%
   Siwei Shan\thanks{Equal contribution.}\\
   NLPQuant AI Inc.\\
+  \texttt{siwei@nlpquant.ai}
   \And
   Sunny Yang\footnotemark[1]\\
   University of Illinois Urbana-Champaign\\
@@ -25,6 +26,7 @@
   \And
   Weiyan Zhao\\
   NLPQuant AI Inc.\\
+  \texttt{weiyan@nlpquant.ai}
 }
 
 \begin{document}
@@ -32,13 +34,13 @@
 \maketitle
 
 \begin{abstract}
-We predict if an AI system will answer each question of a benchmark correctly, starting before it answers any question. Claude Opus 5.5 reads the name of the system, a few public facts and a few sample questions, and estimates its accuracy. On the seven public benchmarks with at least 25 systems, the estimates explain 50 to 89\% of the true differences in accuracy between systems. This share shows the builders of a benchmark how much of the differences between known systems a language model can already guess. The prompt has no results of these benchmarks, but the benchmarks and the systems all predate the training cutoff of Claude. On eight benchmarks released after the cutoff, a simpler prompt adds little over the release date. Before the first graded answer, the estimate is about as accurate as four to eight graded answers. In trial runs of the Predictive AI Evaluation Competition at NeurIPS 2026, it made the Brier score on hidden benchmarks before the first answer a fifth lower than a 50\% guess. We release a script that computes this share for other benchmarks.
+We predict if an AI system will answer each question of a benchmark correctly, starting before we see any of its graded answers. Claude reads the name of the system, a few public facts and a few sample questions, and estimates its accuracy. On seven public benchmarks not used in development, each with at least 25 systems, the estimates explain 50 to 89\% of the true differences in accuracy between systems. This share shows the builders of a benchmark how much of the differences between known systems a language model can already guess. The prompt has no results of these benchmarks, but the benchmarks and the systems all predate the training cutoff of Claude Opus 5.5. On eight benchmarks released after the cutoff, estimates without sample questions order systems little better than their release dates. Before the first graded answer, the estimate is about as accurate as four to eight graded answers. It gives most of the gain of our submitted predictor. In trial runs of the Predictive AI Evaluation Competition at NeurIPS 2026, it made the Brier score on hidden benchmarks before the first answer about a fifth lower than a 50\% guess. We release a script that computes this share for other benchmarks with at least 25 measured systems.
 \end{abstract}
 
 \begin{figure}[h]
 \centering
 \includegraphics{F1_known_share.pdf}
-\caption{\textbf{With no results of these benchmarks in the prompt, Claude's estimates explain 50 to 89\% of the true differences between systems.} Each row is a benchmark with at least 25 systems. The systems and the benchmarks are all older than the training cutoff of Claude. The line is the 90\% interval.}
+\caption{\textbf{With no results of these benchmarks in the prompt, Claude's estimates explain 50 to 89\% of the true differences between systems.} Each row is a benchmark with at least 25 systems released before March 2026. The systems and the benchmarks are all older than the training cutoff of Claude. The line is the 90\% interval.}
 \label{fig:known}
 \end{figure}
 
@@ -61,7 +63,7 @@ We call a system under a given configuration a subject, and one subject on one b
 \item \textbf{A reusable kit.} We release the predictor, a simulator of the competition, the cached Claude outputs and a script that measures how much of a benchmark a language model knows. We also release 1,514 accuracy forecasts, 757 on competition benchmarks and 757 on new benchmarks, on which other methods can be scored.
 \end{itemize}
 
-\paragraph{Related work.} The Bayesian Linguistic Evaluator of the organisers asks a language model about each response separately. We ask for each case, not for each response, and the graded answers then update a Beta prior. Park et al.\ ask language models to forecast benchmark scores from task descriptions \cite{park2025}. Zeng and Papailiopoulos complete the missing scores of a model from its other scores, and a language model does better there with real names than with anonymised names \cite{zeng2026}.
+\paragraph{Related work.} The Bayesian Linguistic Evaluator of the organisers~\cite{paiecbaseline} asks a language model about each response separately. We ask for each case, not for each response, and the graded answers then update a Beta prior. Park et al.\ ask language models to forecast benchmark scores from task descriptions \cite{park2025}. Zeng and Papailiopoulos complete the missing scores of a model from its other scores, and a language model does better there with real names than with anonymised names \cite{zeng2026}.
 
 Methods that predict from a few questions usually need questions that are already calibrated on many models \cite{polo2024tiny,hofmann2025,vivek2023}, or they learn the difficulty of a question from its text \cite{truong2025}. In the same competition, Ergun et al.\ start from a weak Beta prior that they choose from public counts \cite{ergun2026}.
 
@@ -142,7 +144,7 @@ On seven benchmarks with at least 25 systems, the share is 50 to 89\% (Figure~\r
 \label{fig:order}
 \end{figure}
 
-\paragraph{The knowledge comes from the name.} With only the name of the system, Claude orders 81.7\% of the pairs correctly, against 82.0\% with the full description (Figure~\ref{fig:order}b). The difference is under half a point (90\% interval $-0.6$ to $+1.1$). Without the name, provider and release date, the estimate is almost as poor as a constant (Table~\ref{tab:prior_full}). This test uses the 666 cases of both runs with an exact release date before March 2026, and every variant sees the same five sample questions.
+\paragraph{The knowledge comes from the name.} With only the name of the system, Claude orders 81.7\% of the pairs correctly, against 82.0\% with the full description (Figure~\ref{fig:order}b). The difference is under half a point (90\% interval $-0.6$ to $+1.1$). This test uses the 666 cases of both runs with an exact release date before March 2026, and every variant sees the same five sample questions. On the 71 cases of Table~\ref{tab:prior_full}, without the name, provider and release date, the estimate is almost as poor as a constant.
 
 \paragraph{Naming the benchmark changes little.} The deployed prompt never names the benchmark, but its sample questions may reveal it. When we name the benchmark, the error barely changes (Table~\ref{tab:prior_full}). This test cannot tell whether Claude recalls results of the benchmark. On benchmarks released after its training cutoff, Opus, with a prompt that names the benchmark, does not clearly order systems better than the release date (Section~\ref{sec:limits}).
 
@@ -163,7 +165,7 @@ Published scores on other benchmarks, which the language models do not see, orde
 
 \paragraph{More than a general level.} The scores of a model across benchmarks are low-dimensional \cite{ruan2024,zeng2026}. So we predicted the accuracy of each system on a benchmark from two general factors of the system, fitted on its scores on other benchmarks. Adding the estimate of the language model cuts the squared error of this prediction by 42\% (90\% interval 29 to 52, on 383 cases of the new set).
 
-\paragraph{Systems, not questions.} On four of five large benchmarks, the estimates of Opus explain 69 to 91\% of the differences between systems, but its ratings explain only 7 to 42\% of the differences between questions (Figure~\ref{fig:sysq}). The exception is \texttt{ikp}, a benchmark of fact-recall questions.
+\paragraph{Systems, not questions.} On four of five large benchmarks, the estimates of Opus explain 69 to 91\% of the differences between systems (squared correlation), but its ratings explain only 7 to 42\% of the differences between questions (Figure~\ref{fig:sysq}). The exception is \texttt{ikp}, a benchmark of fact-recall questions.
 
 \section{The prior improves the predictor}
 \label{sec:ablate}
@@ -190,7 +192,7 @@ Both (submitted) & \textbf{0.1924} & 0.216 & $-0.0088 \pm 0.0010$ & 83\% of draw
 
 \paragraph{The prior gives most of the gain.} The subject prior lowers the Brier score before the first answer from 0.250 to 0.221 (Table~\ref{tab:ablate}). Each difference in the table is against the variant with neither part, paired over draws, with one standard error.
 
-\paragraph{The effect fades after about seven answers.} Figure~\ref{fig:pred}a starts the same predictor from 50\%, from the estimate, and from the true accuracy, which is the best possible start. With a good start, the error first increases, because the predictor gives the first answers too much weight. After about seven answers, the three starts give almost the same error.
+\paragraph{The effect fades after about seven answers.} Figure~\ref{fig:pred}a starts the same predictor from 50\%, from the estimate, and from the true accuracy of the case. With a good start, the error first increases, because the predictor gives the first answers too much weight. After about seven answers, the three starts give almost the same error.
 
 \begin{figure}[t]
 \centering
@@ -233,6 +235,8 @@ Appendix~\ref{sec:repro} gives the code, the reproduction steps and the disclosu
 
 \bibitem{park2025} J.~Park, E.~Mendes, G.~Stanovsky, A.~Ritter. Anticipatory evaluation of language models: predicting LLM benchmark scores from descriptions. arXiv:2509.20645, 2025.
 
+\bibitem{paiecbaseline} Organisers of the Predictive AI Evaluation Competition. Baselines, \url{https://github.com/sangttruong/paiec_baseline}, 2026.
+
 \bibitem{epoch2026} Epoch AI. Benchmarking hub data, \url{https://epoch.ai/data/eci_benchmarks.csv}, accessed 26 November 2026.
 
 \bibitem{ergun2026} D.~D.~Ergun, H.~Wang, B.~Tao, J.~Kollenberg, C.~Y.~Gan, et al. Fast Bayesian methods for uncertainty quantification in sparse AI evaluation. arXiv:2611.24159, 2026.
@@ -245,7 +249,7 @@ Appendix~\ref{sec:repro} gives the code, the reproduction steps and the disclosu
 \section{Reproducibility and disclosures}
 \label{sec:repro}
 
-The code, the simulator, the cached Claude outputs and the simulation logs are at \url{https://github.com/sunnyadn/paiec-pooled-priors}. They cover Figure~\ref{fig:worth} and Tables~\ref{tab:ablate}, \ref{tab:prior_full} and~\ref{tab:heldout}, and they hold the estimates behind Figure~\ref{fig:known}. The script \texttt{tools/known\_share.py} computes its shares, but its input files of true accuracies need measurement-db and are not built by a released script. Figure~\ref{fig:pred} also needs the gated data and the private logs of the competition. The outputs of GPT and Gemini behind Figures~\ref{fig:order} and~\ref{fig:cutoff} and the analyses behind Figures~\ref{fig:order}, \ref{fig:cutoff} and~\ref{fig:sysq} and Tables~\ref{tab:factors} and~\ref{tab:cutoff} are not released. The command \texttt{python reproduce.py} prints the simulation tables from the logs. The command \texttt{reproduce.py -{}-rerun} reruns the other simulations from stored draw identifiers, without a model API key but with access to measurement-db.
+The code, the simulator, the cached Claude outputs and the simulation logs are at \url{https://github.com/sunnyadn/paiec-pooled-priors}. They cover Figure~\ref{fig:worth} and Tables~\ref{tab:ablate}, \ref{tab:prior_full} and~\ref{tab:heldout}, and they hold the estimates behind Figure~\ref{fig:known}. The script \texttt{tools/known\_share.py} computes its shares, but its input files of true accuracies need measurement-db and are not built by a released script. The true-accuracy start of Figure~\ref{fig:pred}a is not in the release. Figure~\ref{fig:pred} also needs the gated data and the private logs of the competition. Apart from a few development comparisons (\texttt{data/llm/prior\_eval\_x*.json} and \texttt{data/llm/prior\_cache\_gpt.jsonl}), the outputs of GPT and Gemini, and the analyses behind Figures~\ref{fig:order}, \ref{fig:cutoff} and~\ref{fig:sysq} and Tables~\ref{tab:factors} and~\ref{tab:cutoff} are not released. The command \texttt{python reproduce.py} prints the simulation tables from the logs. The command \texttt{reproduce.py -{}-rerun} reruns the other simulations from stored draw identifiers, without a model API key but with access to measurement-db.
 
 With access to the gated measurement-db, the documented scripts rebuild the question files. After that, \texttt{reproduce.py} and \texttt{src/score\_forecasts.py} recompute Figure~\ref{fig:worth} and Table~\ref{tab:prior_full}, and \texttt{src/sim\_extra.py} reruns the simulations on the 44 new benchmarks.
 
@@ -324,7 +328,7 @@ GPT-6.2 Sol, default prompt & Epoch, each benchmark once & $+10$ & $+7$ \\
 
 \begin{table}[H]
 \centering
-\caption{The sets of public cases. The new set has a first run of 400 cases and a second run of 357 more. Figure~\ref{fig:order}a uses a different group of 357 cases, the first-run cases with systems released before March 2026.}
+\caption{The sets of public cases. The new set has a first run of 400 cases and a second run of 357 more. Figure~\ref{fig:order}a uses a different group of 357 cases, the first-run cases with systems released before the training cutoff of all three models.}
 \label{tab:sets}
 \small
 \begin{tabular}{lcccl}

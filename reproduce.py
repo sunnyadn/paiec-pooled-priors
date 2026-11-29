@@ -38,9 +38,9 @@ def mean_of(path):
 
 
 def table_prior():
-    """Tables 1 and 3: subject prior on held-out training pairs, in labels a Laplace estimate would need to match it."""
+    """Table 6 (lower rows): subject prior on held-out training pairs, in labels a Laplace estimate would need to match it."""
     if not (os.path.exists('data/llm/prior_eval.json') and os.path.exists('submission/anchors.json')):
-        print('Tables 1 and 3: run src/prior_eval_build.py and src/make_anchors.py first (they need measurement-db)'); return
+        print('Table 6 (lower rows): run src/prior_eval_build.py and src/make_anchors.py first (they need measurement-db)'); return
     E = json.load(open('data/llm/prior_eval.json')); A = json.load(open('submission/anchors.json'))
     acc = np.array([r['acc'] for r in E]); bench = np.array([r['bench'] for r in E])
     anchor_pair = {i for a in A for i, r in enumerate(E)   # pairs that serve as calibration examples
@@ -63,7 +63,7 @@ def table_prior():
         print(f'  {name:44s} pairs {m.sum():3d}  RMSE {np.sqrt(mse):.3f}  corr {c:5.2f}  labels {labels(acc[m], mse)}')
 
     common = held & ~np.isnan(H) & ~np.isnan(S) & ~np.isnan(O)
-    print('Tables 1 and 3. Subject prior on held-out training pairs (calibration-example pairs excluded)')
+    print('Table 6 (lower rows). Subject prior on held-out training pairs (calibration-example pairs excluded)')
     row('Constant 0.5', None, common)
     for name, e in (('Claude Haiku 5.5', H), ('Claude Sonnet 5.5', S), ('Claude Opus 5.5', O)):
         row(name, e, common)
@@ -90,9 +90,9 @@ def table_prior():
 
 
 def table_prior_all(labels, dev_sim):
-    """Table 1 (top rows) and Appendix A: the deployed chain on every named public pair, shrinkage fixed at 0.75."""
+    """Table 6 (top rows) and Figure 3a: the deployed chain on every named public pair, shrinkage fixed at 0.75."""
     if not os.path.exists('data/llm/prior_eval_all.json'):
-        print('Table 1, top rows: run src/prior_eval_build_all.py first (needs measurement-db)'); return
+        print('Table 6, top rows: run src/prior_eval_build_all.py first (needs measurement-db)'); return
     E = json.load(open('data/llm/prior_eval_all.json')); O = json.load(open('data/llm/prior_eval_oall.json'))
     num = lambda x: x[0] if isinstance(x[0], (int, float)) else np.nan
     est = np.array([num(o) for o in O], float); skip = np.array([bool(o[1].get('skip')) for o in O])
@@ -123,12 +123,12 @@ def table_prior_all(labels, dev_sim):
         if (n, b_) in cell: keep[cell[(n, b_)]] = False
         mu, a, b = two_factor(keep); lv = a[nid[n]] if n in nid else 0.0
         P1.append(sig(mu + lv)); P2.append(sig(mu + lv + b[bid[b_]]))
-    print('Table 1 (top rows). Data-only priors on the pairs without a calibration example')
+    print('Table 6 (top rows). Data-only priors on the cases without a calibration example')
     for name, p in (('constant 0.5', np.full(m.sum(), 0.5)), ('mean accuracy, this benchmark left out', np.array([bm.drop(b).mean() for b in bench[m]])),
                     ("subject's level from other benchmarks", np.array(P1)), ("subject's + this benchmark's level (other subjects)", np.array(P2))):
         mse = np.mean((p - a_) ** 2); print(f'  {name:52s} pairs {m.sum():3d}  RMSE {np.sqrt(mse):.3f}  labels {labels(a_, mse)}')
     rng = np.random.default_rng(0)
-    print('Table 1 (top block) and Table 4. Deployed chain on every named public pair, shrinkage 0.75 fixed in advance')
+    print('Table 6 (top rows) and Figure 3a. Deployed chain on every named public case, shrinkage 0.75 fixed in advance (the split by benchmark group is not in the report)')
     for name, m in (('all benchmarks', ~skip), ('benchmarks with a calibration example', ~skip & np.isin(bench, list(calib))),
                     ('benchmarks without one', ~skip & ~np.isin(bench, list(calib))),
                     ('  of which never used in development', ~skip & ~np.isin(bench, list(calib)) & ~np.isin(bench, list(dev)))):
@@ -142,12 +142,12 @@ def table_prior_all(labels, dev_sim):
 
 
 def table_online():
-    """Figure 1, Section 6 and Table 7: online formative runs, draw-adjusted, with per-budget excess."""
+    """Figure 6b, Section 6 and Table 8: online formative runs, draw-adjusted, with per-budget excess."""
     if not glob.glob('data/online/scoring_*.txt'):
-        print('Figure 1, Section 6 and Table 6: Codabench scoring logs not found in data/online/ (private to the submitting team; run IDs in src/online_table.py)'); return
+        print('Figure 6b, Section 6 and Table 8: Codabench scoring logs not found in data/online/ (private to the submitting team; run IDs in src/online_table.py)'); return
     from online_pairs import load
     import online_table as T
-    print('Table 6. Online formative runs by version, weighted excess'); T.main()
+    print('Online formative runs by version, weighted excess (Table 8 lists the single runs)'); T.main()
     P = load(); print('Online runs by version: excess Brier per budget (b=0,1,3,7,15), not in the report')
     for name, runs in T.GROUPS:
         pb = np.array([p['pb'] for p in P if p['run'] in runs])
@@ -163,10 +163,10 @@ def table_online():
 
 
 def table_ablate():
-    """Table 2 and Figure 1: the submitted predictor on identical simulated draws, language-model terms switched off in turn."""
+    """Table 1: the submitted predictor on identical simulated draws, language-model terms switched off in turn."""
     d = f'{LOG}/ablate'
     base = alcs(f'{d}/v26_none_s{{s}}.log')
-    print('Table 2. Submitted predictor on identical simulated draws (90): ALC, B0, paired difference vs neither term')
+    print('Table 1. Submitted predictor on identical simulated draws (90): ALC, B0, paired difference vs neither term')
     for label, _, stem in [('Laplace on own labels', None, 'laplace')] + ARMS:
         log = f'{d}/{stem}_s{{s}}.log' if stem == 'laplace' else f'{d}/v26_{stem}_s{{s}}.log'
         x = alcs(log); b0 = np.mean([field(log.format(s=s), 'PER_BUDGET')[0] for s in SEEDS])
@@ -174,8 +174,8 @@ def table_ablate():
 
 
 def table_regimes():
-    """Section 5 and Appendix B: the subject prior with four subjects per benchmark, and on benchmarks held out from all development."""
-    print('Section 5 and Appendix B. Subject prior across regimes (paired over identical simulated draws)')
+    """Table 7 (Appendix D): the subject prior on benchmarks held out from all development; also four subjects per benchmark (not in the report)."""
+    print('Table 7 (Appendix D). Subject prior across regimes (paired over identical simulated draws)')
     M_, D_ = f'{LOG}/multi', f'{LOG}/disjoint'
     if os.path.exists(f'{M_}/full_s5.log'):
         dd = alcs(f'{M_}/full_s{{s}}.log') - alcs(f'{M_}/noprior_s{{s}}.log')
@@ -193,7 +193,7 @@ def table_regimes():
             print(f'  held-out, mostly {"named" if grp else "unnamed"} subjects ({len(bs)} benchmarks)  {d:+.4f}  helped on {helped} of {len(bs)}')
     H_ = f'{LOG}/disjoint' if RERUN else 'data/disjoint_pb'   # the same runs, with per-benchmark, per-budget output
     if os.path.exists(f'{H_}/bb_prior_s5.log'):
-        print('Table 5. Prior minus no prior on the named held-out benchmarks: pairs, B0, B1, B3, B7, ALC')
+        print('Table 7. Prior minus no prior on the named held-out benchmarks: cases, B0, B1, B3, B7, ALC')
         agg = {}
         for s in SEEDS:
             P, N = field(f'{H_}/bb_prior_s{s}.log', 'BY_BENCH'), field(f'{H_}/bb_none_s{s}.log', 'BY_BENCH')
@@ -256,18 +256,18 @@ def rerun():
 
 
 def table_new():
-    """Section 5, new benchmarks: the subject prior on the 44 new benchmarks, item ratings off (src/sim_extra_build.py, sim_extra.py)."""
+    """The subject prior on the 44 new benchmarks, item ratings off (src/sim_extra_build.py, sim_extra.py). Figure 6a plots the first 30 draws (seed 5)."""
     S = 'data/llm/extra/sim'; arms = ('prior', 'noprior', 'laplace', 'empirical_mean')
     missing = [f'out_{a}_s{s}.json' for a in arms for s in SEEDS if not os.path.exists(f'{S}/out_{a}_s{s}.json')]
     if missing:
         print(f'New-benchmark table: {len(missing)} simulation outputs missing from {S}/. They hold per-pair scores on the gated measurement-db, so they are '
               'not shipped: run src/sim_extra_build.py, then src/sim_extra.py ARM SEED for each arm and seed 5, 6, 7 (no API call)'); return
-    print('Figure 2 panel (44 newer benchmarks). With and without the subject prior on the new benchmarks, 90 draws, item ratings off')
+    print('44 new benchmarks. With and without the subject prior, 90 draws (Figure 6a plots seed 5, the first 30), item ratings off')
     import runpy; runpy.run_path('src/sim_extra_analysis.py', run_name='__main__')
 
 
 def table_sim():
-    """Tables 5 and 6: pooling in simulation, overall and per benchmark."""
+    """Pooling in simulation, overall and per benchmark (an earlier version of the report; not in the current one)."""
     g = lambda k: mean_of(f'{LOG}/{SIMS[k][1]}')
     sm = lambda stem, n: np.mean([mean_of(f'{LOG}/small/{stem}_n{n}_s{s}.log') for s in SEEDS])
     print('Pooling in simulation (not in the report): Baseline, v5, v6 random reveals, v6 coverage-first')

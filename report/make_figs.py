@@ -84,7 +84,7 @@ arrow((i1[2], 25.5), (lm[0], 20)); arrow((i2[2], 8.5), (lm[0], 14)); arrow((lm[2
 arrow((es[2], 20), (u1[0], 25.5)); arrow((es[2], 14), (u2[0], 8.5))
 save(fig, 'F0_method')
 
-# Fig 3: how many graded answers the estimate is worth (RMSE of the accuracy estimate, Table 1)
+# Fig 3: how many graded answers the estimate is worth (RMSE of the accuracy estimate, Table 6)
 fig, (p1, p2) = canvas(1.75, [(1.5, 1.05, 2.05, 0.42), (1.5, 0.4, 2.05, 0.42)])
 for ax, ttl, ty, rows in [(p1, '(a) 24 competition benchmarks, 277 cases', 1.55, [('Guess 50%', .197, GRAY, ''), ('Language model estimate', .168, BLUE, '4')]),
                           (p2, '(b) 44 new benchmarks, 400 cases', 0.9, [('Guess 50%', .247, GRAY, ''), ('Language model estimate', .133, BLUE, '8')])]:

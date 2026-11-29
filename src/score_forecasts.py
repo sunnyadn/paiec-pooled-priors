@@ -6,7 +6,7 @@ REF = 'data/forecasts/forecasts.csv'; F = sys.argv[1] if len(sys.argv) > 1 else 
 ACC = {('main', e['bench'], e['subject_id']): e['acc'] for e in json.load(open('data/llm/prior_eval_all.json'))}
 ACC.update({('new', e['bench'], e['subject_id']): e['acc'] for e in json.load(open('data/llm/extra/eligible.json'))})
 key = lambda r: (r['set'], r['bench'], r['subject_id'])
-PAIRS = [key(r) for r in csv.DictReader(open(REF)) if r['benchmark_has_calibration_example'] == 'False']
+PAIRS = [key(r) for r in csv.DictReader(open(REF)) if r['benchmark_has_calibration_example'] == 'False' and r['set'] in ('main', 'new')]
 EST = {}
 for r in csv.DictReader(open(F)):
     if key(r) in EST: sys.exit(f'duplicate pair {key(r)}')

@@ -1,4 +1,4 @@
-"""Table 2 sensitivity check: src/sim_sh.py with a pair's remaining labels counted out of 31, as on the platform.
+"""Sensitivity check of the ablation (Table 1; not reported in the current version): src/sim_sh.py with a pair's remaining labels counted out of 31, as on the platform.
 Reads the de-duplicated response table written once by the same sort as src/sim_sh.py (data/long_dedup_mac.parquet),
 so that runs on another machine reuse the macOS draws. Logs: data/acq31/. usage as src/sim_sh.py."""
 import sys, json, os, zlib, functools, glob, hashlib, importlib.util, random, tempfile, numpy as np, pandas as pd

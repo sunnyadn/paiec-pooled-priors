@@ -10,7 +10,7 @@ SEM = json.load(open('data/llm/extra/semantics.json'))   # score meaning, declar
 LONG = set(pd.read_parquet('data/long.parquet', columns=['bench']).bench.unique())   # the 0/1 benchmarks behind Table 1
 NEW = {b: d for b, d in tables('data/mdb_extra').items() if b in SEM['keep']}   # only the benchmarks whose score meaning was checked
 if set(SEM['keep']) - set(NEW): raise SystemExit('data/mdb_extra lacks ' + str(len(set(SEM['keep']) - set(NEW))) + ' of the ' + str(len(SEM['keep'])) + ' newer benchmarks: run dl_extra.py first')
-OLD = {}   # the Table 1 benchmarks enter the data-only predictor from long.parquet, exactly as in Table 1 (below)
+OLD = {}   # the Table 1 benchmarks enter the data-only predictor from long.parquet, exactly as in Table 6 (below)
 
 def hashes(d):
     try: return set(pd.read_parquet(d + '/items.parquet', columns=['content_hash']).content_hash.astype(str))
@@ -60,7 +60,7 @@ for e in elig: e['name_in_main_eval'] = e['subject']['normalized_name'] in main_
 order = sorted(range(len(elig)), key=lambda i: (elig[i]['bench'], elig[i]['subject_id'])); random.Random(0).shuffle(order)
 run = [dict(bench=elig[i]['bench'], subject_id=elig[i]['subject_id']) for i in order[:400]]
 
-# data-only predictor (Table 1, alternating ridge): subject level from every other 0/1 benchmark, target benchmark left out
+# data-only predictor (Table 6, alternating ridge): subject level from every other 0/1 benchmark, target benchmark left out
 LC = pd.read_parquet('data/long.parquet', columns=['bench', 'normalized_name', 'y']).groupby(['normalized_name', 'bench']).y.mean().reset_index()
 allcells += [dict(bench=b, name=n, acc=float(y)) for n, b, y in zip(LC.normalized_name, LC.bench, LC.y) if b not in NEW]
 C = pd.DataFrame(allcells); nid = {n: k for k, n in enumerate(C.name.unique())}; bid = {b: k for k, b in enumerate(C.bench.unique())}

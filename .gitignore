@@ -12,3 +12,10 @@ data/online/
 dist/
 data/llm/prior_eval_all.json
 data/llm/items_disjoint.json
+# generated from the gated measurement-db (item text, accuracies, outcomes): never commit
+data/mdb_extra/
+data/llm/batches/*.prompt
+data/llm/extra/eligible.json
+data/llm/extra/sim/items*
+data/llm/extra/sim/pairs*
+data/llm/extra/sim/out_*.json

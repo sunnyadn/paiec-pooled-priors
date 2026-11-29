@@ -2,7 +2,7 @@
 
 Submission, simulator and cached model outputs for the Predictive AI Evaluation Competition. Technical report: `report/main.pdf`. Final Codabench submission: 1017682.
 
-Before we see any graded answer of an AI system on a benchmark, we ask a language model how often that system answers questions like these. On the competition benchmarks, the estimate is about as accurate as four of the system's own graded answers (90% interval 0 to 10), and on 44 new benchmarks that no part of development touched, about as accurate as eight. On seven public benchmarks not used in development, each with at least 25 systems and all older than the training cutoff of the model, these estimates explain 50 to 89% of the differences in accuracy between systems, with the measured accuracies corrected for their reliability. On eight benchmarks released after the cutoff, estimates without sample questions order systems little better than their release dates. The estimate becomes a Beta prior inside a predictor that pools revealed labels across models and calibrates per-item difficulty ratings on the fly.
+Before we see any graded answer of an AI system on a benchmark, we ask a language model how often that system answers questions like these. On the competition benchmarks, the estimate is about as accurate as four of the system's own graded answers (90% interval 0 to 10), and on 44 new benchmarks that no part of development touched, about as accurate as eight. On seven public benchmarks not used in development, each with at least 25 systems released before March 2026, and all older than the training cutoff of the model, these estimates explain 50 to 89% of the differences in accuracy between systems, with the measured accuracies corrected for their reliability. On eight benchmarks of the score table of Epoch AI released after the cutoff, estimates from a prompt that names the benchmark and shows no sample questions order systems little better than their release dates. The estimate becomes a Beta prior inside a predictor that pools revealed labels across models and calibrates per-item difficulty ratings on the fly.
 
 ## Reproduce the tables, no API key (some need the gated measurement-db)
 
@@ -35,7 +35,7 @@ measurement-db is gated, so this repository ships item and subject identifiers, 
 | Figure 6b, Section 6 and Table 8 (online runs) | the Codabench scoring logs of the listed runs (`src/online_table.py`, `src/online_pairs.py`). They are private to the submitting team and not released, so `reproduce.py` skips this part when `data/online/` is absent. With the logs it prints the pooled result of Section 6 (39 cases, B0 0.199, lower on 33) and a summary by version; Table 8 lists the single runs. |
 | Table 7 (benchmarks never used in development) | `reproduce.py` from the logs in `data/disjoint/` and `data/disjoint_pb/` (`src/sim_sh.py` with `ITEMS=data/llm/items_disjoint.json`) |
 | Table 9 (the other parts of the predictor) | `submission/model.py` and `submission/labeling.py` |
-| Figures 4, 5 and 7, Tables 3 and 4 (ordering of systems, training cutoff, general factors, systems versus questions) | follow-up analyses made after the competition with Claude, GPT and Gemini and with the public score table of Epoch AI. Their scripts and model outputs are not in this repository; `report/make_figs.py` holds the plotted numbers. |
+| Figures 4, 5 and 7, Tables 3 and 4 (ordering of systems, training cutoff, general factors, systems versus questions) | follow-up analyses made after the competition with Claude, GPT and Gemini and with the public score table of Epoch AI. Their scripts, the GPT and Gemini outputs and Claude's other prompt variants are not in this repository (the full-description row of Figure 4b uses the `new` and `new_rest` estimates of `data/forecasts/forecasts.csv`); `report/make_figs.py` holds the plotted numbers. |
 
 `report/` holds the LaTeX source of the report and `make_figs.py`, which redraws every figure from numbers written into the script and, for Figure 6b, from `report/fig_hidden_b0.json` (it needs matplotlib and the Arial font, and it overwrites the figure PDFs in `report/`).
 
@@ -43,7 +43,7 @@ The scripts `src/prior_eval_unseen.py`, `src/prior_unseen_analysis.py`, `src/pri
 
 ## How much of a benchmark a language model knows in advance
 
-`tools/known_share.py` measures, for any benchmark with measured systems, the share of its reliable differences between systems that the estimates of the subject prior explain. The prompt holds no results of the benchmark unless it is one of the eight calibration benchmarks (`data/llm/unseen_manifest/calibration_benches.json`). On benchmarks released after the training cutoff of Claude, the estimates add little over the release dates of the systems (Section 7 of the report). Usage and input formats are in `tools/README_known_share.md`.
+`tools/known_share.py` measures, for any benchmark with measured systems, the share of its reliable differences between systems that the estimates of the subject prior explain. The prompt holds no results of the benchmark unless it is one of the eight calibration benchmarks (`data/llm/unseen_manifest/calibration_benches.json`). On eight benchmarks released after the training cutoff of Claude, estimates from a prompt without sample questions add little over the release dates of the systems (Section 7 of the report). Usage and input formats are in `tools/README_known_share.md`.
 
 ## The submission
 
@@ -56,4 +56,4 @@ Build the Codabench zip with `tools/make_zip.sh submission/model.py KEYFILE NAME
 
 ## Disclosures
 
-Training data: public measurement-db only, for development, simulation and the eight calibration examples; no parameters are fitted to it. Pretrained models: Claude Opus 5.5 via the Anthropic API for subject priors and item ratings, with Claude Sonnet 5.5 and Claude Haiku 5.5 as fallbacks. Development used LLM coding assistants (Claude Code, Codex).
+Training data: public measurement-db only, for development, simulation and the eight calibration examples; no parameters are fitted to it. Pretrained models: Claude Opus 5.5 via the Anthropic API for subject priors and item ratings; for subject priors, Claude Sonnet 5.5 and Claude Haiku 5.5 are fallbacks. Development used LLM coding assistants (Claude Code, Codex).

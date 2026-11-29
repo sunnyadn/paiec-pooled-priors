@@ -57,7 +57,7 @@ def main():
         ask = {"cli": ask_cli, "api": ask_api}[o.backend]
         with ThreadPoolExecutor(o.workers) as ex:
             S["estimate"], S["answered_by"] = zip(*ex.map(lambda r: estimate(texts, r, ask), S.to_dict("records")))
-    if o.out: S[["name", "estimate", "answered_by", "accuracy"]].to_csv(o.out, index=False)
+    if o.out: S[["name", "estimate", "answered_by"]].to_csv(o.out, index=False)   # estimates only, no measured accuracies
     n0 = len(S); S = S.dropna(subset=["estimate"]).reset_index(drop=True); S["estimate"] = S.estimate.astype(float)
     if len(S) < n0:
         print(f"warning: {n0 - len(S)} of {n0} systems have no estimate and are left out", file=sys.stderr)
@@ -70,7 +70,7 @@ def main():
     if not np.isfinite(rel) or rel <= 0:
         sys.exit(f"error: reliability {rel} is not a positive number ({how}); check --responses or n_items")
     y, e = S.accuracy.values, S.estimate.values
-    K = lambda i: 1 - np.var((e[i] - y[i]) - (e[i] - y[i]).mean()) / (rel * np.var(y[i]))
+    K = lambda i: (1 - np.var((e[i] - y[i]) - (e[i] - y[i]).mean()) / (rel * np.var(y[i]))) if np.var(y[i]) > 0 else np.nan
     print(f"systems {len(S)}, reliability {rel:.3f} ({how})")
     lo = hi = np.nan
     if len(S) >= 5:
